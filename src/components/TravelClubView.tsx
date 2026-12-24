@@ -184,8 +184,7 @@ export const TravelClubView: React.FC<TravelClubViewProps> = ({
             className="mt-4 font-display text-4xl font-medium tracking-tight text-zinc-900 sm:text-6xl lg:leading-[1.05]"
             style={{ textWrap: "balance" }}
           >
-            Non-extractive journeys across living African cities, archives &
-            soundscapes.
+            Go where the story was buried.
           </h1>
           <p className="mt-5 max-w-2xl text-sm leading-relaxed text-zinc-600 sm:text-base">
             Inside the storyworld, the Travel Club is an ancient society

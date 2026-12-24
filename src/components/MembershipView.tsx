@@ -95,7 +95,7 @@ export const MembershipView: React.FC<MembershipViewProps> = ({
               className="mt-4 font-display text-4xl font-medium tracking-tight text-zinc-900 sm:text-6xl lg:leading-[1.05]"
               style={{ textWrap: "balance" }}
             >
-              Hold a stake in the story, the capsule, and the journey.
+              Join the crew.
             </h1>
             <p className="mt-5 text-sm leading-relaxed text-zinc-600 sm:text-base">
               Membership connects every pillar of the Bantu Ants ecosystem—from

@@ -493,7 +493,7 @@ export const ShopView: React.FC<ShopViewProps> = ({
                 className="mt-4 font-display text-4xl font-medium tracking-tight text-zinc-900 sm:text-6xl lg:leading-[1.05]"
                 style={{ textWrap: "balance" }}
               >
-                Heritage workwear & studio artifacts from the Burrows.
+                Wear the Burrows.
               </h1>
               <p className="mt-5 max-w-xl text-sm leading-relaxed text-zinc-600 sm:text-base">
                 Small-batch selvedge denim overalls modeled after Kamau’s canon

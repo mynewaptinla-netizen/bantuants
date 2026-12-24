@@ -117,6 +117,10 @@ export const FilmHomeView: React.FC<FilmHomeViewProps> = ({
     storyworld.locations[0]?.id || "loc-underground"
   );
   const [editorOpen, setEditorOpen] = useState(false);
+  // Studio controls are for the owner only. Visitors don't see them unless the URL has ?studio=1.
+  const isOwnerView =
+    typeof window !== "undefined" &&
+    new URLSearchParams(window.location.search).get("studio") === "1";
   const [teaserOpen, setTeaserOpen] = useState(false);
   const [lookbookIndex, setLookbookIndex] = useState<number | null>(null);
   const [modalCharacterId, setModalCharacterId] = useState<string | null>(null);
@@ -419,14 +423,16 @@ export const FilmHomeView: React.FC<FilmHomeViewProps> = ({
                   Lookbook Reel ({lookbookSlides.length})
                 </button>
 
-                <button
-                  type="button"
-                  onClick={() => setEditorOpen(true)}
-                  className="inline-flex items-center gap-2 whitespace-nowrap rounded-lg border border-zinc-300 bg-transparent px-4 py-3 text-xs font-medium text-zinc-600 transition-colors hover:border-zinc-400 hover:text-zinc-900"
-                >
-                  <Pencil className="h-3.5 w-3.5" />
-                  Edit Story Bible
-                </button>
+                {isOwnerView && (
+                  <button
+                    type="button"
+                    onClick={() => setEditorOpen(true)}
+                    className="inline-flex items-center gap-2 whitespace-nowrap rounded-lg border border-zinc-300 bg-transparent px-4 py-3 text-xs font-medium text-zinc-600 transition-colors hover:border-zinc-400 hover:text-zinc-900"
+                  >
+                    <Pencil className="h-3.5 w-3.5" />
+                    Edit Story Bible
+                  </button>
+                )}
               </div>
             </div>
 
@@ -1541,14 +1547,18 @@ export const FilmHomeView: React.FC<FilmHomeViewProps> = ({
                 <span aria-hidden="true">·</span>
               </>
             )}
-            <button
-              type="button"
-              onClick={() => setEditorOpen(true)}
-              className="hover:text-zinc-900"
-            >
-              Edit Story Bible
-            </button>
-            <span aria-hidden="true">·</span>
+            {isOwnerView && (
+              <>
+                <button
+                  type="button"
+                  onClick={() => setEditorOpen(true)}
+                  className="hover:text-zinc-900"
+                >
+                  Edit Story Bible
+                </button>
+                <span aria-hidden="true">·</span>
+              </>
+            )}
             <button
               type="button"
               onClick={onOpenMatrix}
