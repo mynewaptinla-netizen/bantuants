@@ -5,7 +5,7 @@ export const STORYWORLD_STORAGE_KEY = "batc_storyworld_bible_v2";
 export const STARTER_STORYWORLD: StoryworldBible = {
   title: "Bantu Ants Travel Club",
   subtitle: "The Kwanzite Chronicles",
-  tagline: "Memory is Power. Unity is Revolution.",
+  tagline: "Memory is power. Unity is the revolution.",
   billingLine:
     "AN ORIGINAL AFROFUTURIST ANIMATED SERIES · CREATED BY SETH AMOAKO-KENA",
   creatorCredit: "Created & Written by Seth Amoako-Kena",

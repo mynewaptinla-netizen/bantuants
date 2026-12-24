@@ -383,6 +383,15 @@ export const FilmHomeView: React.FC<FilmHomeViewProps> = ({
               <div className="mt-8 flex flex-wrap items-center gap-3">
                 <button
                   type="button"
+                  onClick={() => scrollToSection("the-story")}
+                  className="inline-flex items-center gap-2 whitespace-nowrap rounded-lg bg-emerald-700 px-5 py-3 text-xs font-semibold tracking-wide text-white uppercase transition-colors hover:bg-emerald-800"
+                >
+                  Enter the Dual Kingdom
+                  <ArrowDown className="h-3.5 w-3.5" />
+                </button>
+
+                <button
+                  type="button"
                   onClick={() => scrollToSection("cast-ensemble")}
                   className="inline-flex items-center gap-2 whitespace-nowrap rounded-lg bg-zinc-900 px-5 py-3 text-xs font-semibold tracking-wide text-white uppercase transition-colors hover:bg-zinc-800"
                 >
@@ -519,7 +528,7 @@ export const FilmHomeView: React.FC<FilmHomeViewProps> = ({
               className="mt-3 font-display text-3xl font-medium tracking-tight text-zinc-900 sm:text-4xl"
               style={{ textWrap: "balance" }}
             >
-              A dual-world kingdom built on forgotten memory.
+              Above ground, they govern. Below ground, they remember.
             </h2>
 
             <div className="mt-6 space-y-4 text-sm leading-relaxed text-zinc-600 sm:text-[15px] sm:leading-7">
