@@ -1,0 +1,6 @@
+{
+  "name": "Folio — Character Sheet Studio",
+  "description": "An editorial character sheet studio for building a 10+ character cast, comparing rough drafts against enhanced passes, and refining visual and narrative dossiers.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
