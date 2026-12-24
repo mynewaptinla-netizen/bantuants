@@ -165,7 +165,7 @@ export const STARTER_CAST: CharacterSheet[] = [
     logline:
       "A fierce Ahosi-trained warrior and master of ancient Ge'ez ciphers—born a prophetic royal whose wings were clipped in infancy so she could survive in shadow.",
     rawDraftNotes:
-      "Fina: Early 20s, obsidian-black exoskeleton, athletic, sharp posture. Raised by the Ahosi (Dahomey-inspired Amazonian warrior women) after Kamau's mother rescued her as a baby and clipped her royal wings to disguise her lineage. Decodes Ge'ez & Yoruba scripts. Carries collapsible spear / curved blade. Fierce, disciplined, distrusts empty diplomacy.",
+      "Fina: Early 20s, red ant exoskeleton with a slim, athletic build and sharp posture. Raised by the Ahosi (Dahomey-inspired Amazonian warrior women) after Kamau's mother rescued her as a baby and clipped her royal wings to disguise her lineage. Decodes Ge'ez & Yoruba scripts. Wears blue mining denim overalls and sturdy boots, and carries a worn leather satchel. Fierce, disciplined, distrusts empty diplomacy.",
     draftImageUrl: null,
     finalImageUrl: null,
     vitals: {
@@ -176,7 +176,7 @@ export const STARTER_CAST: CharacterSheet[] = [
       origin: "Ahosi Enclave · Exiled Royal Line",
     },
     palette: [
-      { id: "sw-f1", label: "Obsidian Shell", hex: "#1B1B22" },
+      { id: "sw-f1", label: "Ant Red Shell", hex: "#C2412D" },
       { id: "sw-f2", label: "Ahosi Crimson", hex: "#9E2A2B" },
       { id: "sw-f3", label: "Burnished Gold", hex: "#D4AF37" },
       { id: "sw-f4", label: "Cipher Emerald", hex: "#2EC486" },
@@ -184,13 +184,13 @@ export const STARTER_CAST: CharacterSheet[] = [
     ],
     visuals: {
       silhouetteAnchor:
-        "Sculpted Ahosi tactical wraps over an obsidian-black exoskeleton, asymmetric shoulder guard etched with Ge'ez script, and a collapsible ceremonial spear strapped cleanly across her back.",
+        "Blue mining denim overalls with brass buckles over a black tank top, rolled cuffs, sturdy brown leather boots, and a worn leather satchel across one shoulder.",
       postureAndMovement:
         "Blade-straight spine, predator stillness before decisive bursts of speed. Enters every room mapping exits and blind spots.",
       distinguishingMarks:
-        "Two faint symmetrical scars across her upper dorsal plates where her royal wings were clipped in infancy—hidden beneath her armor harness.",
+        "No visible scars or wings. Her royal lineage shows only in her bearing.",
       signatureProps: [
-        "Collapsible Ahosi spear / curved tactical blade",
+        "Worn leather satchel",
         "Encrypted Ge'ez & Yoruba cipher scrolls",
         "Braided crimson warrior cord gifted by the Ahosi elders",
       ],
@@ -254,7 +254,7 @@ export const STARTER_CAST: CharacterSheet[] = [
     ],
     revisionHistory: [],
     artDirectionNotes: [
-      "Contrast Fina's sleek obsidian-and-crimson geometry against Kamau's utilitarian denim workwear.",
+      "Contrast Fina's sleek red-and-crimson geometry against Kamau's utilitarian denim workwear.",
       "Powers & Abilities: Linguistic decoding · Hand-to-hand mastery · Spiritual empathy.",
     ],
   },

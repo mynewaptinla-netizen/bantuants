@@ -1559,13 +1559,15 @@ export const FilmHomeView: React.FC<FilmHomeViewProps> = ({
                 <span aria-hidden="true">·</span>
               </>
             )}
-            <button
-              type="button"
-              onClick={onOpenMatrix}
-              className="hover:text-zinc-900"
-            >
-              Cast Studio ({characters.length})
-            </button>
+            {isOwnerView && (
+              <button
+                type="button"
+                onClick={onOpenMatrix}
+                className="hover:text-zinc-900"
+              >
+                Cast Studio ({characters.length})
+              </button>
+            )}
           </div>
         </div>
       </footer>
