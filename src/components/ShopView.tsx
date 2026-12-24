@@ -496,9 +496,8 @@ export const ShopView: React.FC<ShopViewProps> = ({
                 Wear the Burrows.
               </h1>
               <p className="mt-5 max-w-xl text-sm leading-relaxed text-zinc-600 sm:text-base">
-                Small-batch selvedge denim overalls modeled after Kamau’s canon
-                mining gear, heavyweight Kwalanjani fleece, and signed studio
-                editions—crafted to fund independent Afrofuturist animation.
+                Made-to-order Bantu Ants apparel, inspired by the Dual Kingdom
+                and the crew that keeps its memory alive.
               </p>
 
               <div className="mt-8 flex flex-wrap items-center gap-3">
@@ -507,7 +506,7 @@ export const ShopView: React.FC<ShopViewProps> = ({
                   onClick={() => openProductModal(featuredProduct)}
                   className="inline-flex items-center gap-2 whitespace-nowrap rounded-lg bg-zinc-900 px-5 py-3 text-xs font-semibold tracking-wide text-white uppercase transition-colors hover:bg-zinc-800"
                 >
-                  Shop Signature Overalls · ${featuredProduct.price}
+                  Shop the Collection
                   <ArrowRight className="h-3.5 w-3.5" />
                 </button>
                 <button
