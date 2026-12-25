@@ -60,9 +60,10 @@ interface ShopViewProps {
 
 const CATEGORIES: ProductCategory[] = [
   "All",
-  "Workwear",
-  "Streetwear",
-  "Collectibles",
+  "Tops",
+  "Bottoms",
+  "Hoodies & Sweats",
+  "Dresses",
 ];
 
 const FREE_SHIPPING_THRESHOLD = 150;
@@ -79,7 +80,7 @@ const ProductFallbackPlate: React.FC<{ product: ShopProduct }> = ({
       aria-hidden="true"
     >
       <div className="flex items-center justify-between font-mono text-[10px] tracking-[0.16em] text-zinc-500 uppercase">
-        <span>{product.sku}</span>
+        <span>{product.subtitle}</span>
         <span>{product.category}</span>
       </div>
 
@@ -627,7 +628,7 @@ export const ShopView: React.FC<ShopViewProps> = ({
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search overalls, hoodie, vinyl..."
+              placeholder="Search tees, hoodies, denim..."
               className="w-full rounded-lg border border-zinc-300 bg-white py-2 pr-3 pl-9 text-sm text-zinc-900 placeholder:text-zinc-400 focus:border-emerald-700 focus:outline-none"
             />
           </div>
@@ -923,7 +924,7 @@ export const ShopView: React.FC<ShopViewProps> = ({
                 <div className="flex items-start justify-between gap-4">
                   <div>
                     <p className="font-mono text-[11px] tracking-[0.14em] text-emerald-700 uppercase">
-                      {selectedProduct.sku} · {selectedProduct.editionNote}
+                      {selectedProduct.editionNote}
                     </p>
                     <h3 className="mt-1.5 font-display text-2xl font-medium text-zinc-900 sm:text-3xl">
                       {selectedProduct.name}

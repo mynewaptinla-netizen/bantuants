@@ -1,4 +1,4 @@
-export type ProductCategory = "All" | "Workwear" | "Streetwear" | "Collectibles";
+export type ProductCategory = "All" | "Tops" | "Bottoms" | "Hoodies & Sweats" | "Dresses";
 
 export interface ShopProduct {
   id: string;
