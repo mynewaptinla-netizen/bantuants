@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 
 // Travel Club destinations, plotted on a simple grid (not a true map projection).
-const STOPS = [
+const STOPS: { name: string; x: number; y: number; left?: boolean }[] = [
   { name: "Dakar", x: 91, y: 329 },
   { name: "Accra", x: 298, y: 448 },
-  { name: "Addis Ababa", x: 764, y: 403 },
-  { name: "Johannesburg", x: 636, y: 858 },
+  { name: "Addis Ababa", x: 764, y: 403, left: true },
+  { name: "Johannesburg", x: 636, y: 858, left: true },
 ];
 
 const PATH = "M91 329 C 180 380, 240 470, 298 448 S 600 300, 764 403 S 640 700, 636 858";
@@ -58,7 +58,11 @@ export const RouteMap: React.FC = () => {
           return (
             <g key={s.name} opacity={lit ? 1 : 0.3} style={{ transition: "opacity .5s ease" }}>
               <circle cx={s.x} cy={s.y} r={14} fill={lit ? "#047857" : "#d6d3d1"} />
-              <text x={s.x + 24} y={s.y + 6} fontFamily="ui-monospace, Menlo, monospace" fontSize={28} fill="#18181b">
+              <text
+                x={s.left ? s.x - 24 : s.x + 24}
+                y={s.y + 6}
+                textAnchor={s.left ? "end" : "start"}
+                fontFamily="ui-monospace, Menlo, monospace" fontSize={28} fill="#18181b">
                 {s.name}
               </text>
             </g>
