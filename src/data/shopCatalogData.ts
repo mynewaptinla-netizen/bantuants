@@ -239,7 +239,7 @@ export const SHOP_CATALOG_ITEMS: ShopCatalogSeed[] = [
   {
     "id": "tap-10",
     "sku": "261005PODRB2483",
-    "name": "Unisex Vintage Wash Boxy Fleece Hoodie",
+    "name": "Unisex Vintage Wash Boxy Fleece Hoodie (Light Gray)",
     "subtitle": "1 colors · Made to order",
     "category": "Hoodies & Sweats",
     "price": 66.99,
@@ -265,7 +265,7 @@ export const SHOP_CATALOG_ITEMS: ShopCatalogSeed[] = [
   {
     "id": "tap-11",
     "sku": "261005PODRB2481",
-    "name": "Unisex Vintage Wash Boxy Fleece Hoodie",
+    "name": "Unisex Vintage Wash Boxy Fleece Hoodie (Black & Dark Green)",
     "subtitle": "2 colors · Made to order",
     "category": "Hoodies & Sweats",
     "price": 66.99,

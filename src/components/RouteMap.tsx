@@ -1,0 +1,73 @@
+import { useEffect, useRef, useState } from "react";
+
+// Travel Club destinations, plotted on a simple grid (not a true map projection).
+const STOPS = [
+  { name: "Dakar", x: 91, y: 329 },
+  { name: "Accra", x: 298, y: 448 },
+  { name: "Addis Ababa", x: 764, y: 403 },
+  { name: "Johannesburg", x: 636, y: 858 },
+];
+
+const PATH = "M91 329 C 180 380, 240 470, 298 448 S 600 300, 764 403 S 640 700, 636 858";
+
+export const RouteMap: React.FC = () => {
+  const wrapRef = useRef<HTMLDivElement>(null);
+  const pathRef = useRef<SVGPathElement>(null);
+  const [progress, setProgress] = useState(0);
+
+  useEffect(() => {
+    const onScroll = () => {
+      const el = wrapRef.current;
+      if (!el) return;
+      const rect = el.getBoundingClientRect();
+      const span = rect.height + window.innerHeight * 0.6;
+      const raw = (window.innerHeight - rect.top) / span;
+      setProgress(Math.min(1, Math.max(0, raw)));
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, []);
+
+  const reduced =
+    typeof window !== "undefined" &&
+    window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+  const shown = reduced ? 1 : progress;
+  const length = pathRef.current?.getTotalLength?.() ?? 1200;
+
+  return (
+    <div ref={wrapRef} className="mx-auto w-full max-w-md">
+      <svg viewBox="0 0 900 900" className="w-full" role="img" aria-label="Travel Club route map">
+        <path d={PATH} fill="none" stroke="#d6d3d1" strokeWidth={3} strokeDasharray="6 10" />
+        <path
+          ref={pathRef}
+          d={PATH}
+          fill="none"
+          stroke="#047857"
+          strokeWidth={5}
+          strokeLinecap="round"
+          strokeDasharray={length}
+          strokeDashoffset={length * (1 - shown)}
+        />
+        {STOPS.map((s, i) => {
+          const lit = shown > i / (STOPS.length + 0.5);
+          return (
+            <g key={s.name} opacity={lit ? 1 : 0.3} style={{ transition: "opacity .5s ease" }}>
+              <circle cx={s.x} cy={s.y} r={14} fill={lit ? "#047857" : "#d6d3d1"} />
+              <text x={s.x + 24} y={s.y + 6} fontFamily="ui-monospace, Menlo, monospace" fontSize={28} fill="#18181b">
+                {s.name}
+              </text>
+            </g>
+          );
+        })}
+      </svg>
+      <p className="mt-2 text-center font-mono text-[11px] tracking-[0.14em] text-zinc-500 uppercase">
+        Stylized route, not to scale
+      </p>
+    </div>
+  );
+};

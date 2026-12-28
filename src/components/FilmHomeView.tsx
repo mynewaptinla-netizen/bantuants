@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
+import { RouteMap } from "./RouteMap";
 import {
   ArrowDown,
   ArrowUpRight,
@@ -1524,6 +1525,9 @@ export const FilmHomeView: React.FC<FilmHomeViewProps> = ({
         >
           From the page to the road.
         </h2>
+        <div className="mt-12">
+          <RouteMap />
+        </div>
         <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3">
           <div className="reveal rounded-xl border border-zinc-200 bg-white p-7">
             <p className="font-mono text-[11px] tracking-[0.16em] text-emerald-700 uppercase">

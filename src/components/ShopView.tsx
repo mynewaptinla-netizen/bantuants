@@ -1399,7 +1399,7 @@ export const ShopView: React.FC<ShopViewProps> = ({
                         ? "Connecting to Square..."
                         : squareStatus?.configured
                         ? `Pay with Square · $${total}`
-                        : `Save Preview Order · $${total}`}
+                        : `Submit Order Request · $${total}`}
                     </button>
                   )}
                 </div>
