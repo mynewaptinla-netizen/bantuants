@@ -1623,11 +1623,11 @@ export const FilmHomeView: React.FC<FilmHomeViewProps> = ({
                 >
                   Membership
                 </button>
-                <span aria-hidden="true">·</span>
               </>
             )}
             {isOwnerView && (
               <>
+                <span aria-hidden="true">·</span>
                 <button
                   type="button"
                   onClick={() => setEditorOpen(true)}
@@ -1636,16 +1636,14 @@ export const FilmHomeView: React.FC<FilmHomeViewProps> = ({
                   Edit Story Bible
                 </button>
                 <span aria-hidden="true">·</span>
+                <button
+                  type="button"
+                  onClick={onOpenMatrix}
+                  className="hover:text-zinc-900"
+                >
+                  Cast Studio ({characters.length})
+                </button>
               </>
-            )}
-            {isOwnerView && (
-              <button
-                type="button"
-                onClick={onOpenMatrix}
-                className="hover:text-zinc-900"
-              >
-                Cast Studio ({characters.length})
-              </button>
             )}
           </div>
         </div>
