@@ -175,8 +175,13 @@ async function startServer() {
     res.json({ ok: true });
   });
 
-  app.get("/api/square/status", async (_req, res) => {
+  app.get("/api/square/status", async (req, res) => {
     const cfg = getSquareConfig();
+    // Visitors only learn whether checkout is ready. Setup details go to the owner view.
+    if (req.query.studio !== "1") {
+      res.json({ configured: cfg.configured });
+      return;
+    }
     if (!cfg.configured) {
       res.json({
         configured: false,

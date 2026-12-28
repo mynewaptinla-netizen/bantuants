@@ -82,3 +82,36 @@ input[type="range"].folio-slider::-webkit-slider-thumb:hover {
     max-width: 100% !important;
   }
 }
+
+/* Passport stamp on travel cards */
+.batc-stamp {
+  display: inline-block;
+  margin-bottom: 0.5rem;
+  padding: 0.25rem 0.6rem;
+  border: 2px solid #6EE7B7;
+  border-radius: 0.375rem;
+  font-family: ui-monospace, Menlo, monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.16em;
+  color: #6EE7B7;
+  transform: rotate(-6deg);
+  opacity: 0.9;
+}
+
+/* Scroll reveal for journey sections */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.in-view {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

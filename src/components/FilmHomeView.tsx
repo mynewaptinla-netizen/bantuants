@@ -117,6 +117,23 @@ export const FilmHomeView: React.FC<FilmHomeViewProps> = ({
     storyworld.locations[0]?.id || "loc-underground"
   );
   const [editorOpen, setEditorOpen] = useState(false);
+  // Reveal journey sections as they scroll into view (static when reduced motion is on).
+  useEffect(() => {
+    const els = document.querySelectorAll<HTMLElement>(".reveal");
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            e.target.classList.add("in-view");
+            io.unobserve(e.target);
+          }
+        });
+      },
+      { threshold: 0.15 }
+    );
+    els.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, []);
   // Studio controls are for the owner only. Visitors don't see them unless the URL has ?studio=1.
   const isOwnerView =
     typeof window !== "undefined" &&
@@ -1508,7 +1525,7 @@ export const FilmHomeView: React.FC<FilmHomeViewProps> = ({
           From the page to the road.
         </h2>
         <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3">
-          <div className="rounded-xl border border-zinc-200 bg-white p-7">
+          <div className="reveal rounded-xl border border-zinc-200 bg-white p-7">
             <p className="font-mono text-[11px] tracking-[0.16em] text-emerald-700 uppercase">
               Chapter 3 · The Journey
             </p>
@@ -1528,7 +1545,7 @@ export const FilmHomeView: React.FC<FilmHomeViewProps> = ({
               <ArrowDown className="h-3.5 w-3.5 -rotate-90" />
             </button>
           </div>
-          <div className="rounded-xl border border-zinc-200 bg-white p-7">
+          <div className="reveal rounded-xl border border-zinc-200 bg-white p-7">
             <p className="font-mono text-[11px] tracking-[0.16em] text-emerald-700 uppercase">
               Chapter 4 · Wear the Journey
             </p>
@@ -1548,7 +1565,7 @@ export const FilmHomeView: React.FC<FilmHomeViewProps> = ({
               <ArrowDown className="h-3.5 w-3.5 -rotate-90" />
             </button>
           </div>
-          <div className="rounded-xl border border-emerald-300 bg-emerald-50/60 p-7">
+          <div className="reveal rounded-xl border border-emerald-300 bg-emerald-50/60 p-7">
             <p className="font-mono text-[11px] tracking-[0.16em] text-emerald-800 uppercase">
               Chapter 5 · Join the Crew
             </p>

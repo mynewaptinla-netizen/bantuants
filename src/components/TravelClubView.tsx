@@ -303,6 +303,7 @@ export const TravelClubView: React.FC<TravelClubViewProps> = ({
                         {journey.country} · {journey.duration} ·{" "}
                         {journey.spotsRemaining} spots left
                       </p>
+                      <span className="batc-stamp">{journey.code}</span>
                       <h3 className="mt-1 font-display text-2xl font-medium text-white sm:text-3xl">
                         {journey.destination}
                       </h3>
