@@ -451,14 +451,14 @@ export const FilmHomeView: React.FC<FilmHomeViewProps> = ({
                   )}
 
                   <div className="absolute top-3.5 right-3.5 flex items-center gap-2">
-                    <button
+                    {isOwnerView && (<button
                       type="button"
                       onClick={() => heroUploadRef.current?.click()}
                       className="inline-flex items-center gap-1.5 rounded-md border border-zinc-200 bg-white/92 px-2.5 py-1.5 text-xs font-medium text-zinc-800 backdrop-blur-xs transition-colors hover:bg-white"
                     >
                       <Upload className="h-3 w-3" />
                       {storyworld.heroImageUrl ? "Replace" : "Upload Key Art"}
-                    </button>
+                    </button>)}
                     <button
                       type="button"
                       onClick={() => setLookbookIndex(0)}
@@ -798,7 +798,7 @@ export const FilmHomeView: React.FC<FilmHomeViewProps> = ({
                   )}
 
                   <div className="absolute top-4 right-4 flex items-center gap-2">
-                    <button
+                    {isOwnerView && (<button
                       type="button"
                       onClick={() => {
                         setUploadingLocId(activeLocation.id);
@@ -808,7 +808,7 @@ export const FilmHomeView: React.FC<FilmHomeViewProps> = ({
                     >
                       <Upload className="h-3.5 w-3.5" />
                       {activeLocation.imageUrl ? "Replace Plate" : "Upload Plate"}
-                    </button>
+                    </button>)}
                     <button
                       type="button"
                       onClick={() => {
@@ -950,28 +950,30 @@ export const FilmHomeView: React.FC<FilmHomeViewProps> = ({
               className="mt-3 font-display text-3xl font-medium tracking-tight text-zinc-900 sm:text-5xl"
               style={{ textWrap: "balance" }}
             >
-              The Spiritual Seven, the Enforcers, and the Cast Studio.
+              {isOwnerView
+                ? "The Spiritual Seven, the Enforcers, and the Cast Studio."
+                : "The Spiritual Seven, the Enforcers, and the full cast."}
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-zinc-600">
-              Explore the full cast showcase or switch directly into the
-              production studio tools—Cast Matrix, Full Roster, Active Sheet,
-              and Draft Compare—right inside the storyworld.
+              {isOwnerView
+                ? "Explore the full cast showcase or switch directly into the production studio tools—Cast Matrix, Full Roster, Active Sheet, and Draft Compare—right inside the storyworld."
+                : "Meet every character in the storyworld: their roles, their designs, and where they fit in the story."}
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-3">
-            <button
+            {isOwnerView && (<button
               type="button"
               onClick={onAddCharacter}
               className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg bg-zinc-900 px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-zinc-800"
             >
               <Plus className="h-3.5 w-3.5" />
               New Character
-            </button>
+            </button>)}
           </div>
         </div>
 
         {/* Embedded Cast Studio Tab Bar */}
-        <div className="mb-10 flex flex-wrap items-center justify-between gap-4 border-y border-zinc-200 py-3">
+        {isOwnerView && (<div className="mb-10 flex flex-wrap items-center justify-between gap-4 border-y border-zinc-200 py-3">
           <div
             role="tablist"
             aria-label="Cast Studio modes"
@@ -1006,7 +1008,7 @@ export const FilmHomeView: React.FC<FilmHomeViewProps> = ({
               </span>
             </p>
           )}
-        </div>
+        </div>)}
 
         {/* Embedded Studio Workspace */}
         {studioTab !== "showcase" ? (
@@ -2038,14 +2040,14 @@ export const FilmHomeView: React.FC<FilmHomeViewProps> = ({
                   <h3 className="font-mono text-xs tracking-[0.14em] text-zinc-500 uppercase">
                     Key Art & Title Block
                   </h3>
-                  <button
+                  {isOwnerView && (<button
                     type="button"
                     onClick={() => heroUploadRef.current?.click()}
                     className="inline-flex items-center gap-1.5 rounded-md border border-zinc-300 bg-white px-3 py-1.5 text-xs font-medium text-zinc-800 hover:bg-zinc-50"
                   >
                     <Upload className="h-3.5 w-3.5" />
                     {storyworld.heroImageUrl ? "Replace Key Art" : "Upload Key Art"}
-                  </button>
+                  </button>)}
                 </div>
 
                 <label className="block">

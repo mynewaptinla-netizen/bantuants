@@ -242,6 +242,10 @@ export const ShopView: React.FC<ShopViewProps> = ({
   const [selectedSize, setSelectedSize] = useState<string>("M");
   const [brokenImages, setBrokenImages] = useState<Record<string, boolean>>({});
 
+  // Back-end status (Square keys, order setup) is for the owner only.
+  const isOwnerView =
+    typeof window !== "undefined" &&
+    new URLSearchParams(window.location.search).get("studio") === "1";
   // Checkout & Square connection state
   const [checkoutStep, setCheckoutStep] = useState<
     "bag" | "checkout" | "confirmed"
@@ -786,6 +790,7 @@ export const ShopView: React.FC<ShopViewProps> = ({
                 <p className="font-mono text-xs tracking-[0.14em] text-emerald-700 uppercase">
                   Your Recent Orders
                 </p>
+                {isOwnerView && (
                 <span className="font-mono text-xs text-zinc-500 tabular-nums">
                   {squareStatus?.configured
                     ? `Square ${
@@ -795,9 +800,10 @@ export const ShopView: React.FC<ShopViewProps> = ({
                       }`
                     : "Square Setup Pending"}
                 </span>
+                )}
               </div>
 
-              {!squareStatus?.configured && (
+              {isOwnerView && !squareStatus?.configured && (
                 <div className="mt-4 rounded-lg border border-amber-200 bg-amber-50/70 p-3.5 text-xs leading-relaxed text-amber-950">
                   <p className="font-medium">Ready for Square Production Keys</p>
                   <p className="mt-1 text-amber-900">
@@ -820,8 +826,7 @@ export const ShopView: React.FC<ShopViewProps> = ({
 
               {orders.length === 0 ? (
                 <p className="mt-4 text-xs leading-relaxed text-zinc-600">
-                  No studio orders placed yet. Add any piece to your bag to
-                  preview member pricing and Square checkout.
+                  No orders yet. Add any piece to your bag to get started.
                 </p>
               ) : (
                 <div className="mt-4 divide-y divide-zinc-200">
@@ -1253,17 +1258,13 @@ export const ShopView: React.FC<ShopViewProps> = ({
                     <div className="flex items-center gap-1.5 font-medium text-zinc-800">
                       <Lock className="h-3.5 w-3.5 text-emerald-700" />
                       {squareStatus?.configured
-                        ? `Secured by Square (${
-                            squareStatus.environment === "sandbox"
-                              ? "Sandbox"
-                              : "Production"
-                          })`
-                        : "Square Live Checkout Pending Credentials"}
+                        ? "Secured by Square"
+                        : "Secure checkout"}
                     </div>
                     <p className="mt-1">
                       {squareStatus?.configured
                         ? "You will complete payment on Square’s encrypted checkout page with Apple Pay, Google Pay, or card."
-                        : "Add SQUARE_ACCESS_TOKEN and SQUARE_LOCATION_ID in Settings → Secrets to process live Square payments."}
+                        : "Your payment details are handled securely at checkout."}
                     </p>
                   </div>
                 </form>
