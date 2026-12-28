@@ -390,7 +390,7 @@ export const FilmHomeView: React.FC<FilmHomeViewProps> = ({
                   onClick={() => scrollToSection("the-story")}
                   className="inline-flex items-center gap-2 whitespace-nowrap rounded-lg bg-emerald-700 px-5 py-3 text-xs font-semibold tracking-wide text-white uppercase transition-colors hover:bg-emerald-800"
                 >
-                  Enter the Dual Kingdom
+                  Begin the Journey
                   <ArrowDown className="h-3.5 w-3.5" />
                 </button>
 
@@ -528,7 +528,7 @@ export const FilmHomeView: React.FC<FilmHomeViewProps> = ({
           {/* Left: Synopsis & Creator Statement */}
           <div className="lg:col-span-5">
             <p className="font-mono text-xs tracking-[0.18em] text-amber-800 uppercase">
-              01 · The Story
+              Chapter 1 · The Story
             </p>
             <h2
               className="mt-3 font-display text-3xl font-medium tracking-tight text-zinc-900 sm:text-4xl"
@@ -734,7 +734,7 @@ export const FilmHomeView: React.FC<FilmHomeViewProps> = ({
         <div className="flex flex-col gap-4 pb-10 sm:flex-row sm:items-end sm:justify-between">
           <div className="max-w-2xl">
             <p className="font-mono text-xs tracking-[0.18em] text-amber-800 uppercase">
-              02 · The Storyworld Atlas
+              Chapter 2 · The Storyworld Atlas
             </p>
             <h2
               className="mt-3 font-display text-3xl font-medium tracking-tight text-zinc-900 sm:text-5xl"
@@ -944,7 +944,7 @@ export const FilmHomeView: React.FC<FilmHomeViewProps> = ({
         <div className="flex flex-col gap-6 pb-8 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">
             <p className="font-mono text-xs tracking-[0.18em] text-amber-800 uppercase">
-              03 · Cast & Production Studio · {characters.length} Canonical Sheets
+              Chapter 2 · The Characters · {characters.length} Sheets
             </p>
             <h2
               className="mt-3 font-display text-3xl font-medium tracking-tight text-zinc-900 sm:text-5xl"
@@ -1289,7 +1289,7 @@ export const FilmHomeView: React.FC<FilmHomeViewProps> = ({
           {/* Left: Production Roadmap */}
           <div className="lg:col-span-7">
             <p className="font-mono text-xs tracking-[0.18em] text-emerald-700 uppercase">
-              04 · Behind the Scenes & Production Roadmap
+              Chapter 2 · Behind the Scenes & Roadmap
             </p>
             <h2
               className="mt-3 font-display text-3xl font-medium tracking-tight text-zinc-900 sm:text-4xl"
@@ -1490,6 +1490,83 @@ export const FilmHomeView: React.FC<FilmHomeViewProps> = ({
                 </p>
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ============================================================
+          JOURNEY BRIDGE: CHAPTERS 3-5
+      ============================================================ */}
+      <section className="mx-auto max-w-[1360px] border-t border-zinc-200 px-6 py-24">
+        <p className="font-mono text-xs tracking-[0.18em] text-amber-800 uppercase">
+          Where the story goes next
+        </p>
+        <h2
+          className="mt-3 font-display text-3xl font-medium tracking-tight text-zinc-900 sm:text-5xl"
+          style={{ textWrap: "balance" }}
+        >
+          From the page to the road.
+        </h2>
+        <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3">
+          <div className="rounded-xl border border-zinc-200 bg-white p-7">
+            <p className="font-mono text-[11px] tracking-[0.16em] text-emerald-700 uppercase">
+              Chapter 3 · The Journey
+            </p>
+            <h3 className="mt-3 font-display text-2xl font-medium text-zinc-900">
+              Go where the story was buried.
+            </h3>
+            <p className="mt-3 text-sm leading-relaxed text-zinc-600">
+              Small-group expeditions led by local historians, animators, and
+              musicians, with the real history behind the story.
+            </p>
+            <button
+              type="button"
+              onClick={() => onOpenTravel?.()}
+              className="mt-6 inline-flex items-center gap-2 rounded-lg bg-zinc-900 px-4 py-2.5 text-xs font-semibold tracking-wide text-white uppercase transition-colors hover:bg-zinc-800"
+            >
+              See the routes
+              <ArrowDown className="h-3.5 w-3.5 -rotate-90" />
+            </button>
+          </div>
+          <div className="rounded-xl border border-zinc-200 bg-white p-7">
+            <p className="font-mono text-[11px] tracking-[0.16em] text-emerald-700 uppercase">
+              Chapter 4 · Wear the Journey
+            </p>
+            <h3 className="mt-3 font-display text-2xl font-medium text-zinc-900">
+              Gear for the trip.
+            </h3>
+            <p className="mt-3 text-sm leading-relaxed text-zinc-600">
+              Made-to-order apparel and accessories inspired by the storyworld
+              and the routes.
+            </p>
+            <button
+              type="button"
+              onClick={() => onOpenShop?.()}
+              className="mt-6 inline-flex items-center gap-2 rounded-lg border border-zinc-300 bg-white px-4 py-2.5 text-xs font-medium tracking-wide text-zinc-800 uppercase transition-colors hover:border-zinc-400 hover:bg-zinc-50"
+            >
+              Shop the gear
+              <ArrowDown className="h-3.5 w-3.5 -rotate-90" />
+            </button>
+          </div>
+          <div className="rounded-xl border border-emerald-300 bg-emerald-50/60 p-7">
+            <p className="font-mono text-[11px] tracking-[0.16em] text-emerald-800 uppercase">
+              Chapter 5 · Join the Crew
+            </p>
+            <h3 className="mt-3 font-display text-2xl font-medium text-zinc-900">
+              Come along.
+            </h3>
+            <p className="mt-3 text-sm leading-relaxed text-zinc-600">
+              Membership brings travel credits, shop savings, and early access
+              to the next chapter.
+            </p>
+            <button
+              type="button"
+              onClick={() => onOpenMembership?.()}
+              className="mt-6 inline-flex items-center gap-2 rounded-lg bg-emerald-700 px-4 py-2.5 text-xs font-semibold tracking-wide text-white uppercase transition-colors hover:bg-emerald-800"
+            >
+              Join the crew
+              <ArrowDown className="h-3.5 w-3.5 -rotate-90" />
+            </button>
           </div>
         </div>
       </section>

@@ -492,13 +492,13 @@ export const ShopView: React.FC<ShopViewProps> = ({
           <div className="flex flex-col justify-between lg:col-span-6">
             <div>
               <p className="font-mono text-xs tracking-[0.18em] text-emerald-700 uppercase">
-                Bantu Ants Travel Club · Official Capsule 01
+                Chapter 4 · Wear the Journey · Capsule 01
               </p>
               <h1
                 className="mt-4 font-display text-4xl font-medium tracking-tight text-zinc-900 sm:text-6xl lg:leading-[1.05]"
                 style={{ textWrap: "balance" }}
               >
-                Wear the Burrows.
+                Wear the journey.
               </h1>
               <p className="mt-5 max-w-xl text-sm leading-relaxed text-zinc-600 sm:text-base">
                 Made-to-order Bantu Ants apparel, inspired by the Dual Kingdom

@@ -89,7 +89,7 @@ export const MembershipView: React.FC<MembershipViewProps> = ({
         <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">
             <p className="font-mono text-xs tracking-[0.18em] text-emerald-700 uppercase">
-              Bantu Ants Travel Club · Membership & Digital Passport
+              Chapter 5 · Join the Crew · Membership & Digital Passport
             </p>
             <h1
               className="mt-4 font-display text-4xl font-medium tracking-tight text-zinc-900 sm:text-6xl lg:leading-[1.05]"

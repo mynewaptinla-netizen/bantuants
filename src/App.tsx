@@ -248,16 +248,16 @@ export default function App() {
       onClick: () => setView("home"),
     },
     {
-      id: "shop",
-      label: "Shop",
-      active: view === "shop",
-      onClick: () => setView("shop"),
-    },
-    {
       id: "travel",
       label: "Travel Club",
       active: view === "travel",
       onClick: () => setView("travel"),
+    },
+    {
+      id: "shop",
+      label: "Shop",
+      active: view === "shop",
+      onClick: () => setView("shop"),
     },
     {
       id: "membership",

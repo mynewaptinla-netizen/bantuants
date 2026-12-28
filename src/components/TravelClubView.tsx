@@ -178,7 +178,7 @@ export const TravelClubView: React.FC<TravelClubViewProps> = ({
       <section className="mx-auto max-w-[1360px] border-b border-zinc-200 px-6 py-16 sm:py-24">
         <div className="max-w-3xl">
           <p className="font-mono text-xs tracking-[0.18em] text-emerald-700 uppercase">
-            Bantu Ants Travel Club · Real-World Cultural Expeditions
+            Chapter 3 · The Journey · Real-World Cultural Expeditions
           </p>
           <h1
             className="mt-4 font-display text-4xl font-medium tracking-tight text-zinc-900 sm:text-6xl lg:leading-[1.05]"
