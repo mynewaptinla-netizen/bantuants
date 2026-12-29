@@ -8,11 +8,13 @@ export type HistoricFigure = {
   region: string;
   role: string;
   facts: string[];
+  image?: string;
 };
 
 export const HISTORIC_FIGURES: HistoricFigure[] = [
   {
     id: "mansa-musa",
+    image: "/figures/mansa-musa.jpg",
     name: "Mansa Musa",
     startYear: 1280,
     endYear: 1337,
@@ -39,6 +41,7 @@ export const HISTORIC_FIGURES: HistoricFigure[] = [
   },
   {
     id: "asantewaa",
+    image: "/figures/asantewaa.jpg",
     name: "Yaa Asantewaa",
     startYear: 1840,
     endYear: 1921,
@@ -52,6 +55,7 @@ export const HISTORIC_FIGURES: HistoricFigure[] = [
   },
   {
     id: "nkrumah",
+    image: "/figures/nkrumah.jpg",
     name: "Kwame Nkrumah",
     startYear: 1909,
     endYear: 1972,
@@ -130,6 +134,7 @@ export const HISTORIC_FIGURES: HistoricFigure[] = [
   },
   {
     id: "queen-amina",
+    image: "/figures/queen-amina.jpg",
     name: "Queen Amina of Zazzau",
     startYear: 1576,
     endYear: 1610,
@@ -143,6 +148,7 @@ export const HISTORIC_FIGURES: HistoricFigure[] = [
   },
   {
     id: "behanzin",
+    image: "/figures/behanzin.jpg",
     name: "King Behanzin",
     startYear: 1844,
     endYear: 1906,
@@ -195,6 +201,7 @@ export const HISTORIC_FIGURES: HistoricFigure[] = [
   },
   {
     id: "garvey",
+    image: "/figures/garvey.jpg",
     name: "Marcus Garvey",
     startYear: 1887,
     endYear: 1940,
@@ -234,6 +241,7 @@ export const HISTORIC_FIGURES: HistoricFigure[] = [
   },
   {
     id: "mugabe",
+    image: "/figures/mugabe.jpg",
     name: "Robert Mugabe",
     startYear: 1924,
     endYear: 2019,
@@ -247,6 +255,7 @@ export const HISTORIC_FIGURES: HistoricFigure[] = [
   },
   {
     id: "kenyatta",
+    image: "/figures/kenyatta.jpg",
     name: "Jomo Kenyatta",
     startYear: 1897,
     endYear: 1978,

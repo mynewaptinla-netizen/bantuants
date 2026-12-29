@@ -143,6 +143,14 @@ export const HistoricTimeline: React.FC = () => {
         style={{ animation: "bant-rise .7s cubic-bezier(.2,.7,.2,1) both" }}
       >
         <div>
+          {figure.image && (
+            <img
+              src={figure.image}
+              alt={figure.name}
+              loading="lazy"
+              className="mb-6 aspect-[3/4] w-full rounded-xl border border-white/10 object-cover"
+            />
+          )}
           <p className="font-mono text-[11px] tracking-[0.2em] text-amber-200/80 uppercase">
             {figure.region}
           </p>
