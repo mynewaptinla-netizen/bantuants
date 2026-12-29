@@ -219,4 +219,17 @@ export const HISTORIC_FIGURES: HistoricFigure[] = [
       "Ethiopia's capital, Addis Ababa, hosted the founding of the Organization of African Unity in 1963.",
     ],
   },
+  {
+    id: "mandela",
+    name: "Nelson Mandela",
+    startYear: 1918,
+    endYear: 2013,
+    region: "South Africa",
+    role: "Anti-apartheid leader and first democratically elected president of South Africa",
+    facts: [
+      "Spent 27 years in prison for his opposition to apartheid, much of it on Robben Island.",
+      "Led South Africa's transition to democracy and became its first democratically elected president in 1994.",
+      "Shared the 1993 Nobel Peace Prize with F. W. de Klerk.",
+    ],
+  },
 ];
