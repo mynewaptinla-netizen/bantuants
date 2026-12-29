@@ -295,41 +295,44 @@ export default function App() {
     <div className="min-h-screen bg-[#F8F8F7] text-[#18181B]">
       {/* Strict 3-Zone Top Navigation Bar */}
       <header className="sticky top-0 z-30 border-b border-white/10 bg-black/90 text-white backdrop-blur-md">
-        <div className="mx-auto flex h-16 max-w-[1360px] items-center justify-between gap-8 px-6">
-          {/* Zone 1: Single-line Brand Wordmark */}
+        <div className="mx-auto flex max-w-[1360px] flex-col items-center gap-2 px-6 py-2.5">
+          {/* Zone 1: Centered Brand Wordmark */}
           <button
             type="button"
             onClick={() => setView("home")}
             className="shrink-0 transition-opacity hover:opacity-80"
             aria-label="Bantu Ants Travel Club, home"
           >
-            <img src="/logo-white.png" alt="" className="h-9 w-auto sm:h-11" />
+            <img src="/logo-white.png" alt="" className="h-6 w-auto sm:h-7" />
           </button>
 
-          {/* Zone 2: 4 Clean Single-Line Navigation Links */}
-          <nav
-            aria-label="Primary website navigation"
-            className="flex items-center gap-6 overflow-x-auto text-sm font-medium"
-          >
-            {primaryNav.map((item) => (
-              <button
-                key={item.id}
-                type="button"
-                onClick={item.onClick}
-                className={`relative whitespace-nowrap shrink-0 py-1 transition-colors ${
-                  item.active
-                    ? "text-white after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:bg-white"
-                    : "text-white/55 hover:text-white"
-                }`}
-              >
-                {item.label}
-              </button>
-            ))}
-          </nav>
+          {/* Zone 2 & 3: Centered Navigation Links & Right-Aligned Primary Action */}
+          <div className="flex w-full flex-wrap items-center justify-center gap-x-6 gap-y-2 md:grid md:grid-cols-[1fr_auto_1fr] md:gap-4">
+            <div className="hidden md:block" aria-hidden="true" />
 
-          {/* Zone 3: 1 Primary Action */}
-          <div className="flex items-center shrink-0">
-            {renderPrimaryAction()}
+            <nav
+              aria-label="Primary website navigation"
+              className="flex items-center gap-6 overflow-x-auto text-sm font-medium"
+            >
+              {primaryNav.map((item) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={item.onClick}
+                  className={`relative whitespace-nowrap shrink-0 py-1 transition-colors ${
+                    item.active
+                      ? "text-white after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:bg-white"
+                      : "text-white/55 hover:text-white"
+                  }`}
+                >
+                  {item.label}
+                </button>
+              ))}
+            </nav>
+
+            <div className="flex items-center shrink-0 md:justify-self-end">
+              {renderPrimaryAction()}
+            </div>
           </div>
         </div>
       </header>
