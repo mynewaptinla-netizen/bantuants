@@ -1,5 +1,6 @@
 import { ArrowRight } from "lucide-react";
 import { CharacterSheet } from "../types/character";
+import { HistoricTimeline } from "./HistoricTimeline";
 
 type Loc = { id: string; name: string; district: string; caption: string };
 type Pillar = { id: string; title: string };
@@ -48,6 +49,19 @@ export const HomePreview: React.FC<Props> = ({ locations, pillars, characters, o
             </span>
           ))}
         </div>
+        </div>
+      </section>
+
+      {/* HISTORIC FIGURES TIMELINE */}
+      <section id="home-preview-history" className="bg-black px-6 py-28 text-white">
+        <div className="mx-auto max-w-[1360px]">
+          <p className="font-mono text-[11px] tracking-[0.24em] text-white/50 uppercase">The Lineage</p>
+          <h2 className="mt-4 max-w-3xl font-sans text-4xl font-semibold tracking-[-0.03em] uppercase sm:text-6xl">
+            The memory is older than the story.
+          </h2>
+          <div className="mt-16">
+            <HistoricTimeline />
+          </div>
         </div>
       </section>
 
