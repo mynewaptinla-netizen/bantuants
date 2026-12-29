@@ -52,31 +52,6 @@ export const HomePreview: React.FC<Props> = ({ locations, pillars, characters, o
         </div>
       </section>
 
-      {/* WISDOM OF THE ANT */}
-      <section id="home-preview-wisdom" className="bg-zinc-950 px-6 py-28 text-white">
-        <div className="mx-auto grid max-w-[1360px] items-center gap-12 md:grid-cols-[1.1fr_1fr]">
-          <figure className="overflow-hidden rounded-2xl border border-white/10">
-            <img
-              src="/characters/king-solomon-ant.jpg"
-              alt="King Solomon Ant, a crowned ant ruler in a robe, holding a scroll"
-              className="h-full w-full object-cover"
-              loading="lazy"
-            />
-          </figure>
-          <div>
-            <p className="font-mono text-[11px] tracking-[0.24em] text-white/50 uppercase">The Ant’s Way</p>
-            <blockquote className="mt-6 font-display text-3xl leading-snug italic text-white/90 sm:text-4xl">
-              “Go to the ant, thou sluggard; consider her ways, and be wise: which having no guide, overseer, or ruler, provideth her meat in the summer, and gathereth her food in the harvest.”
-            </blockquote>
-            <p className="mt-6 font-mono text-[11px] tracking-[0.2em] text-amber-200/80 uppercase">Proverbs 6:6–8 (KJV) · traditionally attributed to King Solomon</p>
-            <p className="mt-10 font-sans text-2xl font-semibold tracking-[-0.02em] uppercase sm:text-3xl">Be like ants.</p>
-            <p className="mt-4 max-w-md text-sm leading-relaxed text-white/60">
-              Plan in the good season. Work together. Be ready before the harvest is gone.
-            </p>
-          </div>
-        </div>
-      </section>
-
       {/* HISTORIC FIGURES TIMELINE */}
       <section id="home-preview-history" className="bg-black px-6 py-28 text-white">
         <div className="mx-auto max-w-[1360px]">
@@ -135,6 +110,31 @@ export const HomePreview: React.FC<Props> = ({ locations, pillars, characters, o
           )}
         </div>
       </section>
+      {/* WISDOM OF THE ANT */}
+      <section id="home-preview-wisdom" className="bg-zinc-950 px-6 py-28 text-white">
+        <div className="mx-auto grid max-w-[1360px] items-center gap-12 md:grid-cols-[1.1fr_1fr]">
+          <figure className="overflow-hidden rounded-2xl border border-white/10">
+            <img
+              src="/characters/king-solomon-ant.jpg"
+              alt="King Solomon Ant, a crowned ant ruler in a robe, holding a scroll"
+              className="h-full w-full object-cover"
+              loading="lazy"
+            />
+          </figure>
+          <div>
+            <p className="font-mono text-[11px] tracking-[0.24em] text-white/50 uppercase">The Ant’s Way</p>
+            <blockquote className="mt-6 font-display text-3xl leading-snug italic text-white/90 sm:text-4xl">
+              “Go to the ant… consider her ways, and be wise.”
+            </blockquote>
+            <p className="mt-6 font-mono text-[11px] tracking-[0.2em] text-amber-200/80 uppercase">Proverbs 6:6 (KJV) · traditionally attributed to King Solomon</p>
+            <p className="mt-10 font-sans text-2xl font-semibold tracking-[-0.02em] uppercase sm:text-3xl">Be like ants.</p>
+            <p className="mt-4 max-w-md text-sm leading-relaxed text-white/60">
+              Plan in the good season. Work together. Be ready before the harvest is gone.
+            </p>
+          </div>
+        </div>
+      </section>
+
     </>
   );
 };
