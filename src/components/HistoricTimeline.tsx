@@ -2,9 +2,11 @@ import { useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { HISTORIC_FIGURES } from "../data/historicFigures";
 
-const MIN_YEAR = 1200;
+const MIN_YEAR = -1400;
 const MAX_YEAR = 2020;
-const TRACK_PX = 3200;
+const TRACK_PX = 6000;
+// Negative years are BCE; year 0 is shown as "0".
+const fmtYear = (y: number) => (y < 0 ? `${-y} BCE` : `${y}`);
 const LABEL_W = 190;
 const BASELINE = 104;
 const LANE_GAP = 46;
@@ -27,7 +29,7 @@ const assignLanes = (figs: typeof HISTORIC_FIGURES) => {
   return map;
 };
 const yearToPct = (y: number) => ((y - MIN_YEAR) / (MAX_YEAR - MIN_YEAR)) * 100;
-const TICKS = [1300, 1400, 1500, 1600, 1700, 1800, 1900, 2000];
+const TICKS = [-1000, -500, 0, 500, 1000, 1300, 1400, 1500, 1600, 1700, 1800, 1900, 2000];
 
 export const HistoricTimeline: React.FC = () => {
   const [index, setIndex] = useState(0);
@@ -127,7 +129,7 @@ export const HistoricTimeline: React.FC = () => {
                     {f.name}
                   </span>
                   <span className="block font-mono text-[10px] text-white/40">
-                    {f.startYear}–{f.endYear}
+                    {fmtYear(f.startYear)}–{fmtYear(f.endYear)}
                   </span>
                 </span>
               </button>
@@ -159,7 +161,7 @@ export const HistoricTimeline: React.FC = () => {
           </h3>
           <p className="mt-2 font-display text-lg italic text-white/65">{figure.role}</p>
           <p className="mt-4 font-mono text-xs text-white/45">
-            {figure.startYear} – {figure.endYear}
+            {fmtYear(figure.startYear)} – {fmtYear(figure.endYear)}
           </p>
         </div>
         <ul className="space-y-4 self-center text-sm leading-relaxed text-white/75">
