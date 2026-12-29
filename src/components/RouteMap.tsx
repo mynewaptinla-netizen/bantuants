@@ -10,7 +10,7 @@ const STOPS: { name: string; x: number; y: number; left?: boolean }[] = [
 
 const PATH = "M91 329 C 180 380, 240 470, 298 448 S 600 300, 764 403 S 640 700, 636 858";
 
-export const RouteMap: React.FC = () => {
+export const RouteMap: React.FC<{ dark?: boolean }> = ({ dark = false }) => {
   const wrapRef = useRef<HTMLDivElement>(null);
   const pathRef = useRef<SVGPathElement>(null);
   const [progress, setProgress] = useState(0);
@@ -42,7 +42,7 @@ export const RouteMap: React.FC = () => {
   return (
     <div ref={wrapRef} className="mx-auto w-full max-w-md">
       <svg viewBox="0 0 900 900" className="w-full" role="img" aria-label="Travel Club route map">
-        <path d={PATH} fill="none" stroke="#d6d3d1" strokeWidth={3} strokeDasharray="6 10" />
+        <path d={PATH} fill="none" stroke={dark ? "#3f3f46" : "#d6d3d1"} strokeWidth={3} strokeDasharray="6 10" />
         <path
           ref={pathRef}
           d={PATH}
@@ -57,12 +57,12 @@ export const RouteMap: React.FC = () => {
           const lit = shown > i / (STOPS.length + 0.5);
           return (
             <g key={s.name} opacity={lit ? 1 : 0.3} style={{ transition: "opacity .5s ease" }}>
-              <circle cx={s.x} cy={s.y} r={14} fill={lit ? "#047857" : "#d6d3d1"} />
+              <circle cx={s.x} cy={s.y} r={14} fill={lit ? (dark ? "#fcd34d" : "#047857") : dark ? "#3f3f46" : "#d6d3d1"} />
               <text
                 x={s.left ? s.x - 24 : s.x + 24}
                 y={s.y + 6}
                 textAnchor={s.left ? "end" : "start"}
-                fontFamily="ui-monospace, Menlo, monospace" fontSize={28} fill="#18181b">
+                fontFamily="ui-monospace, Menlo, monospace" fontSize={28} fill={dark ? "#fafafa" : "#18181b"}>
                 {s.name}
               </text>
             </g>

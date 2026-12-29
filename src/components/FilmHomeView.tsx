@@ -1,5 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { RouteMap } from "./RouteMap";
+import { HeroCinema } from "./HeroCinema";
+import { HomePreview } from "./HomePreview";
 import {
   ArrowDown,
   ArrowUpRight,
@@ -359,7 +361,6 @@ export const FilmHomeView: React.FC<FilmHomeViewProps> = ({
   const activeSlide =
     lookbookIndex !== null ? lookbookSlides[lookbookIndex] : null;
 
-  const episodes = storyworld.episodes || [];
   const iconicSpirits = storyworld.iconicSpirits || [];
   const factions = storyworld.factions || [];
   const productionPhases = storyworld.productionPhases || [];
@@ -368,173 +369,42 @@ export const FilmHomeView: React.FC<FilmHomeViewProps> = ({
 
   return (
     <div className="bg-[#F8F8F7] text-[#18181B]">
-      {/* ============================================================
-          HERO — EDITORIAL SPLIT KEY ART & BILLING BLOCK
-      ============================================================ */}
-      <section className="border-b border-zinc-200 bg-[#F8F8F7]">
-        <div className="mx-auto max-w-[1360px] px-6 pt-12 pb-12 sm:pt-16 sm:pb-16">
-          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
-            {/* Left: Series Typography & Action Controls */}
-            <div className="lg:col-span-6">
-              <p className="font-mono text-xs tracking-[0.2em] text-emerald-700 uppercase">
-                {storyworld.billingLine}
-              </p>
+      <HeroCinema
+        title={storyworld.title}
+        subtitle={storyworld.subtitle}
+        tagline={storyworld.tagline}
+        logline={storyworld.logline}
+        billingLine={storyworld.billingLine}
+        heroImageUrl={storyworld.heroImageUrl}
+        specs={[
+          { label: "Format", value: storyworld.format },
+          { label: "Genre", value: storyworld.genre },
+          { label: "World Era", value: storyworld.settingName },
+        ]}
+        onBegin={() => scrollToSection("home-preview-world")}
+        onExploreCast={() => scrollToSection("home-preview-crew")}
+        ownerSlot={
+          isOwnerView && (
+            <button
+              type="button"
+              onClick={() => setEditorOpen(true)}
+              className="text-[11px] font-medium tracking-[0.2em] text-white/50 uppercase hover:text-white"
+            >
+              Edit Story Bible
+            </button>
+          )
+        }
+      />
 
-              <h1
-                className="mt-4 font-display text-5xl font-medium tracking-[-0.025em] text-zinc-900 sm:text-6xl lg:text-[4.5rem] lg:leading-[1.02]"
-                style={{ textWrap: "balance" }}
-              >
-                {storyworld.title}
-              </h1>
+      <HomePreview
+        locations={storyworld.locations}
+        pillars={storyworld.pillars}
+        characters={characters}
+        onOpenMembership={onOpenMembership}
+      />
 
-              {storyworld.subtitle && (
-                <p className="mt-2 font-display text-2xl font-normal tracking-tight text-amber-800 sm:text-3xl">
-                  {storyworld.subtitle}
-                </p>
-              )}
-
-              <p className="mt-5 font-display text-xl italic text-zinc-700 sm:text-2xl">
-                “{storyworld.tagline}”
-              </p>
-
-              <p className="mt-4 max-w-xl text-sm leading-relaxed text-zinc-600 sm:text-base sm:leading-relaxed">
-                {storyworld.logline}
-              </p>
-
-              {/* Primary & Secondary Storyworld Controls */}
-              <div className="mt-8 flex flex-wrap items-center gap-3">
-                <button
-                  type="button"
-                  onClick={() => scrollToSection("the-story")}
-                  className="inline-flex items-center gap-2 whitespace-nowrap rounded-lg bg-emerald-700 px-5 py-3 text-xs font-semibold tracking-wide text-white uppercase transition-colors hover:bg-emerald-800"
-                >
-                  Begin the Journey
-                  <ArrowDown className="h-3.5 w-3.5" />
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => scrollToSection("cast-ensemble")}
-                  className="inline-flex items-center gap-2 whitespace-nowrap rounded-lg bg-zinc-900 px-5 py-3 text-xs font-semibold tracking-wide text-white uppercase transition-colors hover:bg-zinc-800"
-                >
-                  Explore the Cast
-                  <ArrowDown className="h-3.5 w-3.5" />
-                </button>
-
-                {pilotTeaser && (
-                  <button
-                    type="button"
-                    onClick={() => setTeaserOpen(true)}
-                    className="inline-flex items-center gap-2 whitespace-nowrap rounded-lg border border-emerald-300 bg-emerald-50 px-5 py-3 text-xs font-semibold tracking-wide text-emerald-900 uppercase transition-colors hover:border-emerald-500 hover:bg-emerald-100"
-                  >
-                    <Radio className="h-3.5 w-3.5" />
-                    Read Pilot Teaser
-                  </button>
-                )}
-
-                <button
-                  type="button"
-                  onClick={() => setLookbookIndex(0)}
-                  className="inline-flex items-center gap-2 whitespace-nowrap rounded-lg border border-zinc-300 bg-white px-5 py-3 text-xs font-medium tracking-wide text-zinc-800 uppercase transition-colors hover:border-zinc-400 hover:bg-zinc-50"
-                >
-                  <Film className="h-3.5 w-3.5" />
-                  Lookbook Reel ({lookbookSlides.length})
-                </button>
-
-                {isOwnerView && (
-                  <button
-                    type="button"
-                    onClick={() => setEditorOpen(true)}
-                    className="inline-flex items-center gap-2 whitespace-nowrap rounded-lg border border-zinc-300 bg-transparent px-4 py-3 text-xs font-medium text-zinc-600 transition-colors hover:border-zinc-400 hover:text-zinc-900"
-                  >
-                    <Pencil className="h-3.5 w-3.5" />
-                    Edit Story Bible
-                  </button>
-                )}
-              </div>
-            </div>
-
-            {/* Right: Framed Key Art Plate */}
-            <div className="lg:col-span-6">
-              <div className="overflow-hidden rounded-2xl border border-zinc-200 bg-white shadow-sm">
-                <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#F3EFE6]">
-                  {storyworld.heroImageUrl ? (
-                    <img
-                      src={storyworld.heroImageUrl}
-                      alt={`${storyworld.title} key art`}
-                      className="h-full w-full object-cover object-center"
-                    />
-                  ) : (
-                    <HeroKeyArtBackdrop />
-                  )}
-
-                  <div className="absolute top-3.5 right-3.5 flex items-center gap-2">
-                    {isOwnerView && (<button
-                      type="button"
-                      onClick={() => heroUploadRef.current?.click()}
-                      className="inline-flex items-center gap-1.5 rounded-md border border-zinc-200 bg-white/92 px-2.5 py-1.5 text-xs font-medium text-zinc-800 backdrop-blur-xs transition-colors hover:bg-white"
-                    >
-                      <Upload className="h-3 w-3" />
-                      {storyworld.heroImageUrl ? "Replace" : "Upload Key Art"}
-                    </button>)}
-                    <button
-                      type="button"
-                      onClick={() => setLookbookIndex(0)}
-                      aria-label="Inspect key art fullscreen"
-                      className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-zinc-200 bg-white/92 text-zinc-800 backdrop-blur-xs transition-colors hover:bg-white"
-                    >
-                      <Maximize2 className="h-3.5 w-3.5" />
-                    </button>
-                  </div>
-                </div>
-                <div className="flex flex-wrap items-center justify-between gap-2 border-t border-zinc-200 bg-white px-5 py-3.5 text-xs text-zinc-600">
-                  <span className="font-mono text-[11px] tracking-[0.12em] text-emerald-700 uppercase">
-                    Key Visual · {storyworld.aspectRatio}
-                  </span>
-                  <span className="truncate">{storyworld.heroCaption}</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Production Spec Bar */}
-          <div className="mt-12 grid grid-cols-2 gap-6 border-t border-zinc-200 pt-6 sm:grid-cols-4">
-            <div>
-              <p className="font-mono text-[11px] tracking-[0.16em] text-zinc-500 uppercase">
-                Format
-              </p>
-              <p className="mt-1 text-sm font-medium text-zinc-900">
-                {storyworld.format}
-              </p>
-            </div>
-            <div>
-              <p className="font-mono text-[11px] tracking-[0.16em] text-zinc-500 uppercase">
-                Genre
-              </p>
-              <p className="mt-1 text-sm font-medium text-zinc-900">
-                {storyworld.genre}
-              </p>
-            </div>
-            <div>
-              <p className="font-mono text-[11px] tracking-[0.16em] text-zinc-500 uppercase">
-                Season Run
-              </p>
-              <p className="mt-1 font-mono text-sm text-zinc-900 tabular-nums">
-                {storyworld.runtimeEstimate}
-              </p>
-            </div>
-            <div>
-              <p className="font-mono text-[11px] tracking-[0.16em] text-zinc-500 uppercase">
-                World Era
-              </p>
-              <p className="mt-1 text-sm font-medium text-zinc-900">
-                {storyworld.settingName}
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
+      {isOwnerView && (
+        <>
       {/* ============================================================
           SECTION 01 — THE STORY, THREE-ACT SPINE & SEASON 1 EPISODES
       ============================================================ */}
@@ -688,58 +558,6 @@ export const FilmHomeView: React.FC<FilmHomeViewProps> = ({
             </div>
           </div>
         </div>
-
-        {/* Season 1 Episode Blueprint */}
-        {episodes.length > 0 && (
-          <div className="mt-20 border-t border-zinc-200 pt-14">
-            <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-              <div>
-                <p className="font-mono text-xs tracking-[0.18em] text-emerald-700 uppercase">
-                  Season 1 Blueprint · {episodes.length} Episodes
-                </p>
-                <h3 className="mt-2 font-display text-2xl font-medium tracking-tight text-zinc-900 sm:text-3xl">
-                  From the Magdala vaults to the gates of Kwalanjani.
-                </h3>
-              </div>
-              {pilotTeaser && (
-                <button
-                  type="button"
-                  onClick={() => setTeaserOpen(true)}
-                  className="inline-flex items-center gap-2 self-start text-xs font-medium text-amber-800 transition-colors hover:text-zinc-900 sm:self-auto"
-                >
-                  <BookOpen className="h-3.5 w-3.5" />
-                  Read Pilot Cold Open Excerpt
-                  <ArrowUpRight className="h-3.5 w-3.5" />
-                </button>
-              )}
-            </div>
-
-            <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-              {episodes.map((ep) => (
-                <article
-                  key={ep.id}
-                  className="flex flex-col justify-between rounded-xl border border-zinc-200 bg-white p-6"
-                >
-                  <div>
-                    <div className="flex items-center justify-between gap-2 font-mono text-[11px] text-zinc-500">
-                      <span className="text-emerald-700">
-                        EPISODE {ep.number}
-                      </span>
-                      <span>{ep.theme}</span>
-                    </div>
-                    <h4 className="mt-2.5 font-display text-xl font-medium text-zinc-900">
-                      {ep.title}
-                    </h4>
-                    <p className="mt-1 text-xs text-amber-800">{ep.subtitle}</p>
-                    <p className="mt-3 text-sm leading-relaxed text-zinc-600">
-                      {ep.logline}
-                    </p>
-                  </div>
-                </article>
-              ))}
-            </div>
-          </div>
-        )}
       </section>
 
       {/* ============================================================
@@ -1512,111 +1330,117 @@ export const FilmHomeView: React.FC<FilmHomeViewProps> = ({
         </div>
       </section>
 
+        </>
+      )}
+
       {/* ============================================================
           JOURNEY BRIDGE: CHAPTERS 3-5
       ============================================================ */}
-      <section className="mx-auto max-w-[1360px] border-t border-zinc-200 px-6 py-24">
-        <p className="font-mono text-xs tracking-[0.18em] text-amber-800 uppercase">
+      <section className="bg-black px-6 py-28 text-white">
+        <div className="mx-auto max-w-[1360px]">
+        <p className="font-mono text-[11px] tracking-[0.24em] text-white/50 uppercase">
           Where the story goes next
         </p>
         <h2
-          className="mt-3 font-display text-3xl font-medium tracking-tight text-zinc-900 sm:text-5xl"
+          className="mt-4 font-sans text-4xl font-semibold tracking-[-0.03em] text-white uppercase sm:text-6xl"
           style={{ textWrap: "balance" }}
         >
           From the page to the road.
         </h2>
         <div className="mt-12">
-          <RouteMap />
+          <RouteMap dark />
         </div>
-        <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3">
-          <div className="reveal rounded-xl border border-zinc-200 bg-white p-7">
-            <p className="font-mono text-[11px] tracking-[0.16em] text-emerald-700 uppercase">
+        <div className="mt-14 grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 md:grid-cols-3">
+          <div className="reveal rounded-2xl border border-white/10 bg-zinc-950 p-7">
+            <p className="font-mono text-[11px] tracking-[0.2em] text-white/50 uppercase">
               Chapter 3 · The Journey
             </p>
-            <h3 className="mt-3 font-display text-2xl font-medium text-zinc-900">
+            <h3 className="mt-3 font-sans text-2xl font-semibold uppercase tracking-[-0.01em] text-white">
               Go where the story was buried.
             </h3>
-            <p className="mt-3 text-sm leading-relaxed text-zinc-600">
+            <p className="mt-3 text-sm leading-relaxed text-white/60">
               Small-group expeditions led by local historians, animators, and
               musicians, with the real history behind the story.
             </p>
             <button
               type="button"
               onClick={() => onOpenTravel?.()}
-              className="mt-6 inline-flex items-center gap-2 rounded-lg bg-zinc-900 px-4 py-2.5 text-xs font-semibold tracking-wide text-white uppercase transition-colors hover:bg-zinc-800"
+              className="mt-6 inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 text-[11px] font-semibold tracking-[0.2em] text-black uppercase transition-colors hover:bg-amber-100"
             >
               See the routes
               <ArrowDown className="h-3.5 w-3.5 -rotate-90" />
             </button>
           </div>
-          <div className="reveal rounded-xl border border-zinc-200 bg-white p-7">
-            <p className="font-mono text-[11px] tracking-[0.16em] text-emerald-700 uppercase">
+          <div className="reveal rounded-2xl border border-white/10 bg-zinc-950 p-7">
+            <p className="font-mono text-[11px] tracking-[0.2em] text-white/50 uppercase">
               Chapter 4 · Wear the Journey
             </p>
-            <h3 className="mt-3 font-display text-2xl font-medium text-zinc-900">
+            <h3 className="mt-3 font-sans text-2xl font-semibold uppercase tracking-[-0.01em] text-white">
               Gear for the trip.
             </h3>
-            <p className="mt-3 text-sm leading-relaxed text-zinc-600">
+            <p className="mt-3 text-sm leading-relaxed text-white/60">
               Made-to-order apparel and accessories inspired by the storyworld
               and the routes.
             </p>
             <button
               type="button"
               onClick={() => onOpenShop?.()}
-              className="mt-6 inline-flex items-center gap-2 rounded-lg border border-zinc-300 bg-white px-4 py-2.5 text-xs font-medium tracking-wide text-zinc-800 uppercase transition-colors hover:border-zinc-400 hover:bg-zinc-50"
+              className="mt-6 inline-flex items-center gap-2 rounded-full border border-white/40 px-5 py-3 text-[11px] font-medium tracking-[0.2em] text-white uppercase transition-colors hover:border-white hover:bg-white/10"
             >
               Shop the gear
               <ArrowDown className="h-3.5 w-3.5 -rotate-90" />
             </button>
           </div>
-          <div className="reveal rounded-xl border border-emerald-300 bg-emerald-50/60 p-7">
-            <p className="font-mono text-[11px] tracking-[0.16em] text-emerald-800 uppercase">
+          <div className="reveal rounded-2xl border border-amber-200/40 bg-zinc-950 p-7">
+            <p className="font-mono text-[11px] tracking-[0.2em] text-amber-200/80 uppercase">
               Chapter 5 · Join the Crew
             </p>
-            <h3 className="mt-3 font-display text-2xl font-medium text-zinc-900">
+            <h3 className="mt-3 font-sans text-2xl font-semibold uppercase tracking-[-0.01em] text-white">
               Come along.
             </h3>
-            <p className="mt-3 text-sm leading-relaxed text-zinc-600">
+            <p className="mt-3 text-sm leading-relaxed text-white/60">
               Membership brings travel credits, shop savings, and early access
               to the next chapter.
             </p>
             <button
               type="button"
               onClick={() => onOpenMembership?.()}
-              className="mt-6 inline-flex items-center gap-2 rounded-lg bg-emerald-700 px-4 py-2.5 text-xs font-semibold tracking-wide text-white uppercase transition-colors hover:bg-emerald-800"
+              className="mt-6 inline-flex items-center gap-2 rounded-full bg-amber-100 px-5 py-3 text-[11px] font-semibold tracking-[0.2em] text-black uppercase transition-colors hover:bg-white"
             >
               Join the crew
               <ArrowDown className="h-3.5 w-3.5 -rotate-90" />
             </button>
           </div>
         </div>
+        </div>
       </section>
 
       {/* ============================================================
           EDITORIAL FOOTER CREDIT BLOCK
       ============================================================ */}
-      <footer className="mx-auto max-w-[1360px] px-6 py-16">
+      <footer className="border-t border-white/10 bg-black px-6 py-16 text-white">
+        <div className="mx-auto max-w-[1360px]">
         <div className="flex flex-col items-start justify-between gap-8 sm:flex-row sm:items-end">
           <div>
-            <p className="font-mono text-[11px] tracking-[0.2em] text-zinc-500 uppercase">
+            <p className="font-mono text-[11px] tracking-[0.2em] text-white/50 uppercase">
               {storyworld.billingLine}
             </p>
-            <p className="mt-2 font-display text-3xl font-medium text-zinc-900">
+            <p className="mt-2 font-sans text-2xl font-semibold uppercase tracking-[0.12em] text-white">
               {storyworld.title}
             </p>
-            <p className="mt-1 text-xs text-zinc-500">
+            <p className="mt-1 text-xs text-white/50">
               {storyworld.subtitle} · {storyworld.format} ·{" "}
               {storyworld.aspectRatio}
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-4 text-xs text-zinc-500">
+          <div className="flex flex-wrap items-center gap-4 text-xs text-white/55">
             {onOpenShop && (
               <>
                 <button
                   type="button"
                   onClick={onOpenShop}
-                  className="hover:text-zinc-900"
+                  className="hover:text-white"
                 >
                   Shop
                 </button>
@@ -1628,7 +1452,7 @@ export const FilmHomeView: React.FC<FilmHomeViewProps> = ({
                 <button
                   type="button"
                   onClick={onOpenTravel}
-                  className="hover:text-zinc-900"
+                  className="hover:text-white"
                 >
                   Travel Club
                 </button>
@@ -1640,7 +1464,7 @@ export const FilmHomeView: React.FC<FilmHomeViewProps> = ({
                 <button
                   type="button"
                   onClick={onOpenMembership}
-                  className="hover:text-zinc-900"
+                  className="hover:text-white"
                 >
                   Membership
                 </button>
@@ -1652,7 +1476,7 @@ export const FilmHomeView: React.FC<FilmHomeViewProps> = ({
                 <button
                   type="button"
                   onClick={() => setEditorOpen(true)}
-                  className="hover:text-zinc-900"
+                  className="hover:text-white"
                 >
                   Edit Story Bible
                 </button>
@@ -1660,7 +1484,7 @@ export const FilmHomeView: React.FC<FilmHomeViewProps> = ({
                 <button
                   type="button"
                   onClick={onOpenMatrix}
-                  className="hover:text-zinc-900"
+                  className="hover:text-white"
                 >
                   Cast Studio ({characters.length})
                 </button>
@@ -1668,6 +1492,7 @@ export const FilmHomeView: React.FC<FilmHomeViewProps> = ({
             )}
           </div>
         </div>
+              </div>
       </footer>
 
       {/* Hidden File Inputs for Key Art & Location Uploads */}

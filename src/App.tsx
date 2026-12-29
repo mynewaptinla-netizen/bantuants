@@ -243,7 +243,7 @@ export default function App() {
   }> = [
     {
       id: "home",
-      label: "Storyworld",
+      label: "The World",
       active: view === "home",
       onClick: () => setView("home"),
     },
@@ -284,7 +284,7 @@ export default function App() {
       <button
         type="button"
         onClick={() => setView("membership")}
-        className="whitespace-nowrap shrink-0 rounded-lg bg-zinc-900 px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-zinc-800"
+        className="whitespace-nowrap shrink-0 rounded-full bg-white px-4 py-2 text-[11px] font-semibold tracking-[0.16em] text-black uppercase transition-colors hover:bg-amber-100"
       >
         {membership ? "Member Pass" : "Join the Club"}
       </button>
@@ -294,15 +294,16 @@ export default function App() {
   return (
     <div className="min-h-screen bg-[#F8F8F7] text-[#18181B]">
       {/* Strict 3-Zone Top Navigation Bar */}
-      <header className="sticky top-0 z-30 border-b border-zinc-200 bg-[#F8F8F7]/95 backdrop-blur-md">
+      <header className="sticky top-0 z-30 border-b border-white/10 bg-black/90 text-white backdrop-blur-md">
         <div className="mx-auto flex h-16 max-w-[1360px] items-center justify-between gap-8 px-6">
           {/* Zone 1: Single-line Brand Wordmark */}
           <button
             type="button"
             onClick={() => setView("home")}
-            className="whitespace-nowrap shrink-0 font-display text-2xl font-medium tracking-tight text-zinc-900 transition-colors hover:text-emerald-800"
+            className="shrink-0 transition-opacity hover:opacity-80"
+            aria-label="Bantu Ants Travel Club, home"
           >
-            Bantu Ants
+            <img src="/logo-white.png" alt="" className="h-9 w-auto sm:h-11" />
           </button>
 
           {/* Zone 2: 4 Clean Single-Line Navigation Links */}
@@ -317,8 +318,8 @@ export default function App() {
                 onClick={item.onClick}
                 className={`relative whitespace-nowrap shrink-0 py-1 transition-colors ${
                   item.active
-                    ? "text-zinc-900 after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:bg-emerald-700"
-                    : "text-zinc-500 hover:text-zinc-900"
+                    ? "text-white after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:bg-white"
+                    : "text-white/55 hover:text-white"
                 }`}
               >
                 {item.label}
