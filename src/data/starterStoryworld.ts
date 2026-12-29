@@ -6,8 +6,7 @@ export const STARTER_STORYWORLD: StoryworldBible = {
   title: "Bantu Ants Travel Club",
   subtitle: "The Kwanzite Chronicles",
   tagline: "Memory is power. Unity is the revolution.",
-  billingLine:
-    "AN ORIGINAL AFROFUTURIST ANIMATED SERIES · CREATED BY SETH AMOAKO-KENA",
+  billingLine: "",
   creatorCredit: "Created & Written by Seth Amoako-Kena",
   genre: "Afrofuturist Political Satire · Heist Adventure",
   format: "2D / 3D Hybrid Animated Series · Season 1",
@@ -398,6 +397,11 @@ export function loadStoryworld(): StoryworldBible {
     return {
       ...STARTER_STORYWORLD,
       ...parsed,
+      billingLine:
+        parsed.billingLine ===
+        "AN ORIGINAL AFROFUTURIST ANIMATED SERIES · CREATED BY SETH AMOAKO-KENA"
+          ? ""
+          : parsed.billingLine ?? "",
       acts:
         Array.isArray(parsed.acts) && parsed.acts.length > 0
           ? parsed.acts
