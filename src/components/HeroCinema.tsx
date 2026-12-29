@@ -45,7 +45,11 @@ export const HeroCinema: React.FC<Props> = (p) => {
 
       {/* Top meta line */}
       <div className="absolute inset-x-0 top-[9vh] flex items-center justify-between px-6 font-mono text-[11px] tracking-[0.28em] text-white/70 uppercase sm:px-10">
-        <span className="hidden sm:inline">{p.billingLine}</span>
+        {p.billingLine ? (
+          <span className="hidden sm:inline">{p.billingLine}</span>
+        ) : (
+          <span aria-hidden="true" />
+        )}
         <span>{p.subtitle}</span>
       </div>
 

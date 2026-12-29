@@ -1422,9 +1422,11 @@ export const FilmHomeView: React.FC<FilmHomeViewProps> = ({
         <div className="mx-auto max-w-[1360px]">
         <div className="flex flex-col items-start justify-between gap-8 sm:flex-row sm:items-end">
           <div>
-            <p className="font-mono text-[11px] tracking-[0.2em] text-white/50 uppercase">
-              {storyworld.billingLine}
-            </p>
+            {storyworld.billingLine && (
+              <p className="font-mono text-[11px] tracking-[0.2em] text-white/50 uppercase">
+                {storyworld.billingLine}
+              </p>
+            )}
             <p className="mt-2 font-sans text-2xl font-semibold uppercase tracking-[0.12em] text-white">
               {storyworld.title}
             </p>
