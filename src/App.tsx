@@ -34,11 +34,12 @@ import {
   saveCharacters,
 } from "./utils/storage";
 import { FilmHomeView, StoryworldCastTab } from "./components/FilmHomeView";
+import { WorldLoreView } from "./components/WorldLoreView";
 import { ShopView } from "./components/ShopView";
 import { TravelClubView } from "./components/TravelClubView";
 import { MembershipView } from "./components/MembershipView";
 
-type SitePage = "home" | "shop" | "travel" | "membership";
+type SitePage = "home" | "world" | "shop" | "travel" | "membership";
 
 export default function App() {
   const [characters, setCharacters] = useState<CharacterSheet[]>(() =>
@@ -242,10 +243,10 @@ export default function App() {
     onClick: () => void;
   }> = [
     {
-      id: "home",
+      id: "world",
       label: "The World",
-      active: view === "home",
-      onClick: () => setView("home"),
+      active: view === "world",
+      onClick: () => setView("world"),
     },
     {
       id: "travel",
@@ -267,6 +268,25 @@ export default function App() {
     },
   ];
 
+  const handleEarlyAccessClick = () => {
+    if (membership) {
+      setView("membership");
+      return;
+    }
+    if (view !== "home") {
+      setView("home");
+    }
+    window.setTimeout(() => {
+      const el = document.getElementById("trailer-notify");
+      if (el) {
+        el.scrollIntoView({ behavior: "smooth", block: "center" });
+        window.setTimeout(() => {
+          document.getElementById("waitlist-email")?.focus();
+        }, 400);
+      }
+    }, 60);
+  };
+
   // Single Context-Aware Primary CTA (Zone 3)
   const renderPrimaryAction = () => {
     if (view === "shop") {
@@ -283,10 +303,10 @@ export default function App() {
     return (
       <button
         type="button"
-        onClick={() => setView("membership")}
+        onClick={handleEarlyAccessClick}
         className="whitespace-nowrap shrink-0 border border-white/70 px-5 py-2.5 text-[11px] font-semibold tracking-[0.16em] text-white uppercase transition-colors hover:bg-white hover:text-black"
       >
-        {membership ? "Member Pass" : "Join the Club"}
+        {membership ? "Member Pass" : "Get Early Access"}
       </button>
     );
   };
@@ -295,11 +315,6 @@ export default function App() {
     <div className="min-h-screen bg-[#F8F8F7] text-[#18181B]">
       {/* Strict 3-Zone Top Navigation Bar */}
       <header className="sticky top-0 z-30 bg-black text-white">
-        {/* Announcement strip */}
-        <div className="border-b border-white/10 px-4 py-2 text-center font-mono text-[10px] tracking-[0.22em] text-white/80 uppercase">
-          The Kwanzite Chronicles · Official trailer coming soon
-        </div>
-
         <div className="mx-auto grid h-20 max-w-[1360px] grid-cols-[1fr_auto_1fr] items-center gap-4 px-4 sm:px-6">
           {/* Left: primary navigation */}
           <nav
@@ -327,7 +342,7 @@ export default function App() {
             className="shrink-0 transition-opacity hover:opacity-80"
             aria-label="Bantu Ants Travel Club, home"
           >
-            <img src="/logo-white.png" alt="" className="h-10 w-auto sm:h-14" />
+            <img src="/logo-white.png" alt="" className="h-6 w-auto sm:h-8" />
           </button>
 
           {/* Right: primary action */}
@@ -359,10 +374,20 @@ export default function App() {
             onSelectCharacter={(id) => openEmbeddedStudio("sheet", id)}
             onOpenCompare={(id) => openEmbeddedStudio("compare", id)}
             onOpenMatrix={() => openEmbeddedStudio("matrix")}
+            onOpenWorld={() => setView("world")}
             onOpenShop={() => setView("shop")}
             onOpenTravel={() => setView("travel")}
             onOpenMembership={() => setView("membership")}
             onNotify={(msg) => setToast(msg)}
+          />
+        )}
+
+        {view === "world" && (
+          <WorldLoreView
+            storyworld={storyworld}
+            characters={characters}
+            onOpenTravel={() => setView("travel")}
+            onOpenMembership={() => setView("membership")}
           />
         )}
 

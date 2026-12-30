@@ -1,5 +1,4 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
-import { RouteMap } from "./RouteMap";
 import { HeroCinema } from "./HeroCinema";
 import { HomePreview } from "./HomePreview";
 import {
@@ -71,6 +70,7 @@ interface FilmHomeViewProps {
   onSelectCharacter: (id: string) => void;
   onOpenCompare: (id: string) => void;
   onOpenMatrix: () => void;
+  onOpenWorld?: () => void;
   onOpenShop?: () => void;
   onOpenTravel?: () => void;
   onOpenMembership?: () => void;
@@ -108,6 +108,7 @@ export const FilmHomeView: React.FC<FilmHomeViewProps> = ({
   onSelectCharacter,
   onOpenCompare,
   onOpenMatrix,
+  onOpenWorld,
   onOpenShop,
   onOpenTravel,
   onOpenMembership,
@@ -154,6 +155,7 @@ export const FilmHomeView: React.FC<FilmHomeViewProps> = ({
 
   const heroUploadRef = useRef<HTMLInputElement>(null);
   const locationUploadRef = useRef<HTMLInputElement>(null);
+  const waitlistEmailRef = useRef<HTMLInputElement>(null);
   const [uploadingLocId, setUploadingLocId] = useState<string | null>(null);
 
   const activeAct =
@@ -370,19 +372,18 @@ export const FilmHomeView: React.FC<FilmHomeViewProps> = ({
   return (
     <div className="bg-[#F8F8F7] text-[#18181B]">
       <HeroCinema
-        title={storyworld.title}
-        subtitle={storyworld.subtitle}
-        tagline={storyworld.tagline}
-        logline={storyworld.logline}
-        billingLine={storyworld.billingLine}
+        subtitle="Season 1 · In Production"
         heroImageUrl={storyworld.heroImageUrl}
         specs={[
           { label: "Format", value: storyworld.format },
           { label: "Genre", value: storyworld.genre },
           { label: "World Era", value: storyworld.settingName },
         ]}
-        onBegin={() => scrollToSection("home-preview-world")}
-        onExploreCast={() => scrollToSection("home-preview-crew")}
+        onGetNotified={() => {
+          scrollToSection("trailer-notify");
+          window.setTimeout(() => waitlistEmailRef.current?.focus(), 450);
+        }}
+        onExploreClub={() => scrollToSection("ecosystem")}
         ownerSlot={
           isOwnerView && (
             <button
@@ -398,9 +399,13 @@ export const FilmHomeView: React.FC<FilmHomeViewProps> = ({
 
       <HomePreview
         locations={storyworld.locations}
-        pillars={storyworld.pillars}
         characters={characters}
+        emailInputRef={waitlistEmailRef}
+        onOpenWorld={onOpenWorld}
+        onOpenTravel={onOpenTravel}
+        onOpenShop={onOpenShop}
         onOpenMembership={onOpenMembership}
+        onNotify={onNotify}
       />
 
       {isOwnerView && (
@@ -1334,88 +1339,6 @@ export const FilmHomeView: React.FC<FilmHomeViewProps> = ({
       )}
 
       {/* ============================================================
-          JOURNEY BRIDGE: CHAPTERS 3-5
-      ============================================================ */}
-      <section className="bg-black px-6 py-28 text-white">
-        <div className="mx-auto max-w-[1360px]">
-        <p className="font-mono text-[11px] tracking-[0.24em] text-white/50 uppercase">
-          Where the story goes next
-        </p>
-        <h2
-          className="mt-4 font-sans text-4xl font-semibold tracking-[-0.03em] text-white uppercase sm:text-6xl"
-          style={{ textWrap: "balance" }}
-        >
-          From the page to the road.
-        </h2>
-        <div className="mt-12">
-          <RouteMap dark />
-        </div>
-        <div className="mt-14 grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 md:grid-cols-3">
-          <div className="reveal rounded-2xl border border-white/10 bg-zinc-950 p-7">
-            <p className="font-mono text-[11px] tracking-[0.2em] text-white/50 uppercase">
-              Chapter 3 · The Journey
-            </p>
-            <h3 className="mt-3 font-sans text-2xl font-semibold uppercase tracking-[-0.01em] text-white">
-              Go where the story was buried.
-            </h3>
-            <p className="mt-3 text-sm leading-relaxed text-white/60">
-              Small-group expeditions led by local historians, animators, and
-              musicians, with the real history behind the story.
-            </p>
-            <button
-              type="button"
-              onClick={() => onOpenTravel?.()}
-              className="mt-6 inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 text-[11px] font-semibold tracking-[0.2em] text-black uppercase transition-colors hover:bg-amber-100"
-            >
-              See the routes
-              <ArrowDown className="h-3.5 w-3.5 -rotate-90" />
-            </button>
-          </div>
-          <div className="reveal rounded-2xl border border-white/10 bg-zinc-950 p-7">
-            <p className="font-mono text-[11px] tracking-[0.2em] text-white/50 uppercase">
-              Chapter 4 · Wear the Journey
-            </p>
-            <h3 className="mt-3 font-sans text-2xl font-semibold uppercase tracking-[-0.01em] text-white">
-              Gear for the trip.
-            </h3>
-            <p className="mt-3 text-sm leading-relaxed text-white/60">
-              Made-to-order apparel and accessories inspired by the storyworld
-              and the routes.
-            </p>
-            <button
-              type="button"
-              onClick={() => onOpenShop?.()}
-              className="mt-6 inline-flex items-center gap-2 rounded-full border border-white/40 px-5 py-3 text-[11px] font-medium tracking-[0.2em] text-white uppercase transition-colors hover:border-white hover:bg-white/10"
-            >
-              Shop the gear
-              <ArrowDown className="h-3.5 w-3.5 -rotate-90" />
-            </button>
-          </div>
-          <div className="reveal rounded-2xl border border-amber-200/40 bg-zinc-950 p-7">
-            <p className="font-mono text-[11px] tracking-[0.2em] text-amber-200/80 uppercase">
-              Chapter 5 · Join the Crew
-            </p>
-            <h3 className="mt-3 font-sans text-2xl font-semibold uppercase tracking-[-0.01em] text-white">
-              Come along.
-            </h3>
-            <p className="mt-3 text-sm leading-relaxed text-white/60">
-              Membership brings travel credits, shop savings, and early access
-              to the next chapter.
-            </p>
-            <button
-              type="button"
-              onClick={() => onOpenMembership?.()}
-              className="mt-6 inline-flex items-center gap-2 rounded-full bg-amber-100 px-5 py-3 text-[11px] font-semibold tracking-[0.2em] text-black uppercase transition-colors hover:bg-white"
-            >
-              Join the crew
-              <ArrowDown className="h-3.5 w-3.5 -rotate-90" />
-            </button>
-          </div>
-        </div>
-        </div>
-      </section>
-
-      {/* ============================================================
           EDITORIAL FOOTER CREDIT BLOCK
       ============================================================ */}
       <footer className="border-t border-white/10 bg-black px-6 py-16 text-white">
@@ -1431,12 +1354,23 @@ export const FilmHomeView: React.FC<FilmHomeViewProps> = ({
               {storyworld.title}
             </p>
             <p className="mt-1 text-xs text-white/50">
-              {storyworld.subtitle} · {storyworld.format} ·{" "}
-              {storyworld.aspectRatio}
+              {storyworld.subtitle} · {storyworld.format}
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-4 text-xs text-white/55">
+            {onOpenWorld && (
+              <>
+                <button
+                  type="button"
+                  onClick={onOpenWorld}
+                  className="hover:text-white"
+                >
+                  The World
+                </button>
+                <span aria-hidden="true">·</span>
+              </>
+            )}
             {onOpenShop && (
               <>
                 <button

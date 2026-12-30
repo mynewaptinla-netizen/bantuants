@@ -3,6 +3,7 @@ import { STARTER_CAST } from "../data/starterCast";
 
 const STORAGE_KEY = "batc_character_sheets_v2";
 const HEIGHT_SYNC_KEY = "batc_height_sync_2026_12_09";
+const PORTRAIT_SYNC_KEY = "batc_portraits_sync_2026_12_29_v4";
 
 const CANON_HEIGHT_UPDATES: Record<string, number> = {
   "char-01": 185, // Kamau
@@ -11,17 +12,30 @@ const CANON_HEIGHT_UPDATES: Record<string, number> = {
   "char-05": 180, // Princess Zaida
 };
 
+const CANON_PORTRAIT_SYNC_IDS = new Set([
+  "char-01",
+  "char-02",
+  "char-06",
+  "char-07",
+  "char-08",
+  "char-09",
+]);
+
 export function loadCharacters(): CharacterSheet[] {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) {
       localStorage.setItem(HEIGHT_SYNC_KEY, "1");
+      localStorage.setItem(PORTRAIT_SYNC_KEY, "1");
       return STARTER_CAST;
     }
     const parsed = JSON.parse(raw);
     if (!Array.isArray(parsed) || parsed.length === 0) return STARTER_CAST;
     const starterById = new Map(STARTER_CAST.map((c) => [c.id, c]));
     const needsHeightSync = !localStorage.getItem(HEIGHT_SYNC_KEY);
+    const needsPortraitSync = !localStorage.getItem(PORTRAIT_SYNC_KEY);
+
+    let didMutate = needsHeightSync || needsPortraitSync;
 
     const migrated = (parsed as CharacterSheet[]).map((char) => {
       const starter = starterById.get(char.id);
@@ -38,6 +52,35 @@ export function loadCharacters(): CharacterSheet[] {
       }
 
       if (starter) {
+        const shouldForcePortrait =
+          needsPortraitSync &&
+          CANON_PORTRAIT_SYNC_IDS.has(char.id) &&
+          starter.finalImageUrl &&
+          nextChar.finalImageUrl !== starter.finalImageUrl;
+
+        if (
+          shouldForcePortrait ||
+          (!nextChar.finalImageUrl && starter.finalImageUrl)
+        ) {
+          nextChar = {
+            ...nextChar,
+            finalImageUrl: starter.finalImageUrl,
+          };
+          didMutate = true;
+        }
+
+        if (
+          needsPortraitSync &&
+          char.id === "char-08" &&
+          nextChar.name === "Priest Makorokoro"
+        ) {
+          nextChar = {
+            ...nextChar,
+            name: starter.name,
+          };
+          didMutate = true;
+        }
+
         const existingTargets = new Set(
           (nextChar.relationships || []).map((r) => r.targetId)
         );
@@ -49,14 +92,16 @@ export function loadCharacters(): CharacterSheet[] {
             ...nextChar,
             relationships: [...(nextChar.relationships || []), ...missingRels],
           };
+          didMutate = true;
         }
       }
 
       return nextChar;
     });
 
-    if (needsHeightSync) {
+    if (didMutate) {
       localStorage.setItem(HEIGHT_SYNC_KEY, "1");
+      localStorage.setItem(PORTRAIT_SYNC_KEY, "1");
       localStorage.setItem(STORAGE_KEY, JSON.stringify(migrated));
     }
 

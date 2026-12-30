@@ -17,7 +17,7 @@ export const STARTER_CAST: CharacterSheet[] = [
     rawDraftNotes:
       "Kamau is our anchor. Mid-20s Bantu Ant with copper-red exoskeleton. Wears canon denim mining overalls (rolled cuffs), beige tee, brown bandana, Kwanzite bracer, pickaxe & worn satchel. Father became a Prosperity Council politician; mother was executed for hiding baby Fina. Plays chess with a philosophical AI companion. Catchphrase: 'Siyalethu.' ('It is ours.') Reluctant revolutionary who grows into a unifying strategist.",
     draftImageUrl: null,
-    finalImageUrl: null,
+    finalImageUrl: "/assets/aistudio/kamaufinal_ad0214d1.png",
     vitals: {
       age: "26",
       heightCm: 185,
@@ -167,7 +167,7 @@ export const STARTER_CAST: CharacterSheet[] = [
     rawDraftNotes:
       "Fina: Early 20s, red ant exoskeleton with a slim, athletic build and sharp posture. Raised by the Ahosi (Dahomey-inspired Amazonian warrior women) after Kamau's mother rescued her as a baby and clipped her royal wings to disguise her lineage. Decodes Ge'ez & Yoruba scripts. Wears blue mining denim overalls and sturdy boots, and carries a worn leather satchel. Fierce, disciplined, distrusts empty diplomacy.",
     draftImageUrl: null,
-    finalImageUrl: null,
+    finalImageUrl: "/assets/aistudio/finafinal_a36bc036.png",
     vitals: {
       age: "23",
       heightCm: 180,
@@ -563,7 +563,7 @@ export const STARTER_CAST: CharacterSheet[] = [
     rawDraftNotes:
       "Nommo: Ageless cosmic guide. Wears a rusted copper-and-brass antique deep-sea diving suit modified with glowing Kwanzite breath filters; shimmering cyan Sirius star-glyphs and suspended water droplets orbit him. Inspired by Dogon cosmology (Sirius star system). Appears unannounced with cryptic clarity; bridges physical crew and the Iconic Spirits.",
     draftImageUrl: null,
-    finalImageUrl: null,
+    finalImageUrl: "/assets/aistudio/nommo_7e49a588.jpeg",
     vitals: {
       age: "Ageless",
       heightCm: 184,
@@ -656,7 +656,7 @@ export const STARTER_CAST: CharacterSheet[] = [
     rawDraftNotes:
       "Sana: Age 14–16. Tomboy style—grease-stained oversized work overalls, loose cargo pants, backward cap. Delicate lyre-shaped antennae that emit swirling golden-emerald Kwanzite mist when she sings. Former 'Pit Caller' who sang cadence songs to keep miners coordinated in pitch-black shafts. Voice creates acoustic sabotage and recalls buried auditory memories.",
     draftImageUrl: null,
-    finalImageUrl: null,
+    finalImageUrl: "/assets/aistudio/Sana_e2888c8a.jpeg",
     vitals: {
       age: "15",
       heightCm: 156,
@@ -738,7 +738,7 @@ export const STARTER_CAST: CharacterSheet[] = [
   {
     id: "char-08",
     index: 8,
-    name: "Priest Makorokoro",
+    name: "Bishop Makorokoro",
     epithet: "The High Seer",
     role: "Spiritual Architect of the Council · Enigmatic Antagonist",
     stage: "locked",
@@ -749,7 +749,7 @@ export const STARTER_CAST: CharacterSheet[] = [
     rawDraftNotes:
       "PUBLIC SENSITIVITY LOCK: Keep Makorokoro dignified, layered, and enigmatic on public pages ('Whether savior or sentinel depends on who's listening'). Ivory-toned exoskeleton beneath opulent deep-crimson, royal-purple, and gold vestments blending cathedral tailoring with Bantu sacred geometry. Carries a gleaming golden Kwanzite staff. Privately guards forbidden scripture about Kwalanjani and believes controlled order prevents catastrophic upheaval.",
     draftImageUrl: null,
-    finalImageUrl: null,
+    finalImageUrl: "/assets/aistudio/Bishop_Makorokoro_59d7f1fa.jpeg",
     vitals: {
       age: "54",
       heightCm: 186,
@@ -842,7 +842,7 @@ export const STARTER_CAST: CharacterSheet[] = [
     rawDraftNotes:
       "PUBLIC SENSITIVITY LOCK: Refer to his faction publicly as 'The Surface Enforcers / Iron Enforcers / Locust Order' (never use ethnic slurs or direct political labels). Towering bronze-plated locust-armored commander, glowing crimson tactical visor, modernized pith-style command helm. Complex, formidable antagonist—not a cartoon villain. Torn between iron duty and an awakening conscience.",
     draftImageUrl: null,
-    finalImageUrl: null,
+    finalImageUrl: "/assets/aistudio/Piet_kruger_8b97db24.jpeg",
     vitals: {
       age: "42",
       heightCm: 198,
