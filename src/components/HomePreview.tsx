@@ -23,40 +23,40 @@ const WAITLIST_KEY = "batc_trailer_waitlist_v1";
 // Tight, jargon-free homepage crew hooks (full dossiers live on "The World" page).
 const CREW_HOOKS: Record<string, { pillar: string; hook: string }> = {
   "char-01": {
-    pillar: "The Soul · Miner & Scout",
-    hook: "A quiet underground miner and chess player haunted by visions of a lost city—reluctantly leading the heist to bring stolen history home.",
+    pillar: "The Soul · Miner & Strategist",
+    hook: "A quiet underground miner who plays every heist three moves ahead. Haunted by visions of a lost city, his rare instinct for ancestral memory makes him the only man able to find Kwalanjani.",
   },
   "char-02": {
-    pillar: "The Mind · Strategist",
-    hook: "A fierce linguist and tactician raised among warrior guardians, decoding the ancient manuscripts that map the way to Kwalanjani.",
+    pillar: "The Mind · Warrior-Linguist",
+    hook: "Trained in silence by the elite Ahosi warriors, Fina moves like a blade and reads ancient ciphers like street signs. She never misses an exit, a lie, or a shot.",
   },
   "char-03": {
-    pillar: "The Heart · Muscle & Trickster",
-    hook: "A razor-witted descendant of fallen kings who turns humor and sheer nerve into survival on the crew's riskiest jobs.",
+    pillar: "The Heart · Shield & Trickster",
+    hook: "The towering last son of a legendary warrior line, carrying an iron shield, a spear, and a joke for every ambush. Unmatched in close combat, he steps into the fire so his crew makes it home.",
   },
   "char-04": {
     pillar: "The Spark · Tech Prodigy",
-    hook: "A twelve-year-old drone builder and street artist whose hacked scrap-tech opens locked vaults and blind-spots security grids.",
+    hook: "A twelve-year-old street hacker and muralist who turns scrap metal into ghost-silent spy drones. What took the empire a billion dollars to lock down, Bytez cracks before the paint dries.",
   },
   "char-05": {
     pillar: "The Bridge · Insider Heir",
-    hook: "Raised inside the gilded surface empire, she risks everything to cross underground when she discovers the truth behind her family's power.",
+    hook: "Raised inside the empire’s gilded towers, fluent in every room’s unspoken power plays. When she uncovers the price behind her family’s throne, she becomes the crew’s deadliest insider.",
   },
   "char-06": {
     pillar: "The Vision · Star Navigator",
-    hook: "A mystical keeper of Dogon star-maps who sees the patterns linking ancient empires to the hidden chambers below.",
+    hook: "An ageless navigator between worlds who reads the future in star-maps and living water. He arrives at the exact second destiny turns, carrying truths empires tried to drown.",
   },
   "char-07": {
-    pillar: "The Voice · Pit Caller",
-    hook: "A teenage singer from the deep mines whose voice bends mineral resonance—shattering surveillance optics and scrambling drones.",
+    pillar: "The Voice · Sonic Weapon",
+    hook: "A fearless teenage singer from the deep mines whose voice turns solid stone into a weapon. One note shatters surveillance glass, scrambles enemy drones, and wakes buried memory.",
   },
   "char-08": {
-    pillar: "The High Seer · Council Voice",
-    hook: "Born underground and educated abroad, Bishop Makorokoro promises peace while guarding forbidden secrets. Savior or sentinel depends on who is listening.",
+    pillar: "The High Seer · Council Architect",
+    hook: "Born underground and crowned atop the Council, Makorokoro wields scripture, statecraft, and forbidden Kwanzite relics with chilling grace. Savior or sentinel depends on who is listening.",
   },
   "char-09": {
-    pillar: "Surface Enforcer · Commander",
-    hook: "A towering armored commander sworn to defend Surface order—quietly torn between iron duty and the people who raised him.",
+    pillar: "The Iron Enforcer · Field Commander",
+    hook: "A ruthless commander leading the Surface Enforcers with cold precision and a glowing Kwanzite rifle. Unbeatable on orders—until an old memory tests his loyalty to the empire.",
   },
 };
 
@@ -325,13 +325,19 @@ export const HomePreview: React.FC<Props> = ({
                       const portraitUrl = (c.finalImageUrl || c.draftImageUrl)!;
                       const displayName =
                         c.id === "char-08" ? "Bishop Makorokoro" : c.name;
+                      const isWideFeature =
+                        withPortraits.length === 7 && c.id === "char-09";
                       const isSplit =
-                        withPortraits.length <= 2 || withPortraits.length === 4;
+                        withPortraits.length <= 2 ||
+                        withPortraits.length === 4 ||
+                        isWideFeature;
                       return (
                         <article
                           key={c.id}
                           className={`grid grid-cols-1 overflow-hidden rounded-2xl border border-white/10 bg-zinc-950 ${
-                            isSplit
+                            isWideFeature
+                              ? "md:col-span-2 lg:col-span-3 sm:grid-cols-[minmax(300px,42%)_1fr]"
+                              : isSplit
                               ? "sm:grid-cols-[minmax(240px,48%)_1fr]"
                               : ""
                           }`}
@@ -383,7 +389,13 @@ export const HomePreview: React.FC<Props> = ({
                 )}
 
                 {withoutPortraits.length > 0 && (
-                  <div className="grid grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+                  <div
+                    className={`grid grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-2 ${
+                      withoutPortraits.length === 2
+                        ? "lg:grid-cols-2"
+                        : "lg:grid-cols-3"
+                    }`}
+                  >
                     {withoutPortraits.map((c) => {
                       const condensed = CREW_HOOKS[c.id];
                       const displayName =

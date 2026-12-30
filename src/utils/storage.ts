@@ -3,7 +3,8 @@ import { STARTER_CAST } from "../data/starterCast";
 
 const STORAGE_KEY = "batc_character_sheets_v2";
 const HEIGHT_SYNC_KEY = "batc_height_sync_2026_12_09";
-const PORTRAIT_SYNC_KEY = "batc_portraits_sync_2026_12_29_v4";
+const PORTRAIT_SYNC_KEY = "batc_portraits_sync_2026_12_29_v6";
+const COPY_SYNC_KEY = "batc_copy_sync_2026_12_29_v1";
 
 const CANON_HEIGHT_UPDATES: Record<string, number> = {
   "char-01": 185, // Kamau
@@ -15,6 +16,7 @@ const CANON_HEIGHT_UPDATES: Record<string, number> = {
 const CANON_PORTRAIT_SYNC_IDS = new Set([
   "char-01",
   "char-02",
+  "char-03",
   "char-06",
   "char-07",
   "char-08",
@@ -27,6 +29,7 @@ export function loadCharacters(): CharacterSheet[] {
     if (!raw) {
       localStorage.setItem(HEIGHT_SYNC_KEY, "1");
       localStorage.setItem(PORTRAIT_SYNC_KEY, "1");
+      localStorage.setItem(COPY_SYNC_KEY, "1");
       return STARTER_CAST;
     }
     const parsed = JSON.parse(raw);
@@ -34,8 +37,9 @@ export function loadCharacters(): CharacterSheet[] {
     const starterById = new Map(STARTER_CAST.map((c) => [c.id, c]));
     const needsHeightSync = !localStorage.getItem(HEIGHT_SYNC_KEY);
     const needsPortraitSync = !localStorage.getItem(PORTRAIT_SYNC_KEY);
+    const needsCopySync = !localStorage.getItem(COPY_SYNC_KEY);
 
-    let didMutate = needsHeightSync || needsPortraitSync;
+    let didMutate = needsHeightSync || needsPortraitSync || needsCopySync;
 
     const migrated = (parsed as CharacterSheet[]).map((char) => {
       const starter = starterById.get(char.id);
@@ -52,6 +56,14 @@ export function loadCharacters(): CharacterSheet[] {
       }
 
       if (starter) {
+        if (needsCopySync && starter.logline && nextChar.logline !== starter.logline) {
+          nextChar = {
+            ...nextChar,
+            logline: starter.logline,
+          };
+          didMutate = true;
+        }
+
         const shouldForcePortrait =
           needsPortraitSync &&
           CANON_PORTRAIT_SYNC_IDS.has(char.id) &&
@@ -102,6 +114,7 @@ export function loadCharacters(): CharacterSheet[] {
     if (didMutate) {
       localStorage.setItem(HEIGHT_SYNC_KEY, "1");
       localStorage.setItem(PORTRAIT_SYNC_KEY, "1");
+      localStorage.setItem(COPY_SYNC_KEY, "1");
       localStorage.setItem(STORAGE_KEY, JSON.stringify(migrated));
     }
 

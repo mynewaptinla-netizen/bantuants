@@ -14,15 +14,25 @@ export const RouteMap: React.FC<{ dark?: boolean }> = ({ dark = false }) => {
   const wrapRef = useRef<HTMLDivElement>(null);
   const pathRef = useRef<SVGPathElement>(null);
   const [progress, setProgress] = useState(0);
+  const [pathLength, setPathLength] = useState(1200);
 
   useEffect(() => {
+    const measured = pathRef.current?.getTotalLength?.();
+    if (typeof measured === "number" && Number.isFinite(measured) && measured > 0) {
+      setPathLength(measured);
+    }
+
     const onScroll = () => {
       const el = wrapRef.current;
       if (!el) return;
       const rect = el.getBoundingClientRect();
       const span = rect.height + window.innerHeight * 0.6;
+      if (!Number.isFinite(span) || span <= 0) {
+        setProgress(0);
+        return;
+      }
       const raw = (window.innerHeight - rect.top) / span;
-      setProgress(Math.min(1, Math.max(0, raw)));
+      setProgress(Number.isFinite(raw) ? Math.min(1, Math.max(0, raw)) : 0);
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -36,8 +46,9 @@ export const RouteMap: React.FC<{ dark?: boolean }> = ({ dark = false }) => {
   const reduced =
     typeof window !== "undefined" &&
     window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-  const shown = reduced ? 1 : progress;
-  const length = pathRef.current?.getTotalLength?.() ?? 1200;
+  const shown = reduced ? 1 : Number.isFinite(progress) ? progress : 0;
+  const length = Number.isFinite(pathLength) && pathLength > 0 ? pathLength : 1200;
+  const dashOffset = Math.max(0, length * (1 - shown));
 
   return (
     <div ref={wrapRef} className="mx-auto w-full max-w-md">
@@ -51,7 +62,7 @@ export const RouteMap: React.FC<{ dark?: boolean }> = ({ dark = false }) => {
           strokeWidth={5}
           strokeLinecap="round"
           strokeDasharray={length}
-          strokeDashoffset={length * (1 - shown)}
+          strokeDashoffset={dashOffset}
         />
         {STOPS.map((s, i) => {
           const lit = shown > i / (STOPS.length + 0.5);

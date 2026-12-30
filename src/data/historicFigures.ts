@@ -336,3 +336,142 @@ export const HISTORIC_FIGURES: HistoricFigure[] = [
     ],
   },
 ];
+
+export type HistoricEvent = {
+  id: string;
+  year: number;
+  title: string;
+  detail: string;
+  region: string;
+};
+
+// Quiet background milestones placed between featured figures for historical context.
+export const HISTORIC_EVENTS: HistoricEvent[] = [
+  {
+    id: "evt-kush-25th",
+    year: -744,
+    title: "25th Dynasty of Kush",
+    detail: "Nubian pharaohs reunite and restore monuments across Egypt and Kush.",
+    region: "Nubia / Egypt",
+  },
+  {
+    id: "evt-meroe",
+    year: -300,
+    title: "Iron Smelting at Meroë",
+    detail: "Meroë rises as a major capital of iron production and Nile trade.",
+    region: "Kingdom of Kush",
+  },
+  {
+    id: "evt-aksum",
+    year: 100,
+    title: "Rise of Aksum",
+    detail: "The Aksumite Empire connects East Africa, Arabia, and the Indian Ocean.",
+    region: "Ethiopia / Eritrea",
+  },
+  {
+    id: "evt-great-zimbabwe",
+    year: 1100,
+    title: "Great Zimbabwe Built",
+    detail: "Dry-stone royal walls rise as a hub for gold and coastal commerce.",
+    region: "Southern Africa",
+  },
+  {
+    id: "evt-timbuktu",
+    year: 1327,
+    title: "Djinguereber & Sankore",
+    detail: "Timbuktu flourishes as a center of Islamic law, astronomy, and manuscripts.",
+    region: "Mali Empire",
+  },
+  {
+    id: "evt-benin-bronzes",
+    year: 1440,
+    title: "Golden Age of Benin Bronzes",
+    detail: "Oba Ewuare expands Benin City and commissions royal brass relief plaques.",
+    region: "Kingdom of Benin",
+  },
+  {
+    id: "evt-askia",
+    year: 1493,
+    title: "Askia Muhammad’s Reforms",
+    detail: "Songhai standardizes trade weights and expands scholarship along the Niger.",
+    region: "Songhai Empire",
+  },
+  {
+    id: "evt-ashanti",
+    year: 1701,
+    title: "Confederacy of the Golden Stool",
+    detail: "Osei Tutu unites the Ashanti states around the sacred Sika Dwa Kofi.",
+    region: "Ashanti Kingdom",
+  },
+  {
+    id: "evt-haiti-indep",
+    year: 1804,
+    title: "Haitian Independence",
+    detail: "Haiti becomes the first free Black republic born from a revolt against slavery.",
+    region: "Caribbean",
+  },
+  {
+    id: "evt-zulu-nation",
+    year: 1818,
+    title: "Rise of the Zulu Kingdom",
+    detail: "Shaka Zulu reorganizes regional regiments and statecraft in southern Africa.",
+    region: "Southern Africa",
+  },
+  {
+    id: "evt-magdala",
+    year: 1868,
+    title: "Battle of Magdala",
+    detail: "Hundreds of Ge'ez manuscripts and royal treasures are taken to Britain.",
+    region: "Ethiopia",
+  },
+  {
+    id: "evt-berlin",
+    year: 1884,
+    title: "Berlin Conference",
+    detail: "European powers partition African territories without African representation.",
+    region: "Global / Africa",
+  },
+  {
+    id: "evt-adwa",
+    year: 1896,
+    title: "Battle of Adwa",
+    detail: "Ethiopian forces defeat Italy, preserving Ethiopia’s sovereignty.",
+    region: "Ethiopia",
+  },
+  {
+    id: "evt-pan-african-1900",
+    year: 1900,
+    title: "First Pan-African Conference",
+    detail: "Delegates gather in London to challenge colonial rule and unite the diaspora.",
+    region: "London / Diaspora",
+  },
+  {
+    id: "evt-oau-1963",
+    year: 1963,
+    title: "OAU Founded in Addis Ababa",
+    detail: "32 independent African states sign the charter for continental solidarity.",
+    region: "Ethiopia",
+  },
+  {
+    id: "evt-festac-1977",
+    year: 1977,
+    title: "FESTAC ’77 in Lagos",
+    detail: "The largest gathering of African and diaspora artists celebrates Black culture.",
+    region: "Nigeria",
+  },
+  {
+    id: "evt-sa-democracy",
+    year: 1994,
+    title: "End of Apartheid",
+    detail: "South Africa holds its first non-racial democratic national elections.",
+    region: "South Africa",
+  },
+  {
+    id: "evt-au-2002",
+    year: 2002,
+    title: "African Union Launched",
+    detail: "The continental bloc succeeds the OAU in Durban to advance unity and trade.",
+    region: "South Africa",
+  },
+];
+

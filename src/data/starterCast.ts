@@ -1,4 +1,8 @@
 import { CharacterSheet, DEFAULT_TRAIT_AXES } from "../types/character";
+import kamauImg from "../assets/images/kamau_matched_bg_1798598266642.jpg";
+import nommoImg from "../assets/images/nommo_matched_bg_1798598267774.jpg";
+import sanaImg from "../assets/images/sana_matched_bg_1798598271557.jpg";
+import bishopImg from "../assets/images/bishop_matched_bg_1798598268509.jpg";
 
 const NOW = "2026-12-03T12:00:00.000Z";
 
@@ -13,11 +17,11 @@ export const STARTER_CAST: CharacterSheet[] = [
     revisionCount: 4,
     updatedAt: NOW,
     logline:
-      "A quiet underground Kwanzite miner and chess strategist haunted by visions of a forgotten Queen—pulled from survival into leading the quest for Kwalanjani.",
+      "A quiet underground miner who plays every heist three moves ahead. Haunted by visions of a lost city, his rare instinct for ancestral memory makes him the only man able to find Kwalanjani—and the reluctant leader the rebellion needs.",
     rawDraftNotes:
       "Kamau is our anchor. Mid-20s Bantu Ant with copper-red exoskeleton. Wears canon denim mining overalls (rolled cuffs), beige tee, brown bandana, Kwanzite bracer, pickaxe & worn satchel. Father became a Prosperity Council politician; mother was executed for hiding baby Fina. Plays chess with a philosophical AI companion. Catchphrase: 'Siyalethu.' ('It is ours.') Reluctant revolutionary who grows into a unifying strategist.",
     draftImageUrl: null,
-    finalImageUrl: "/assets/aistudio/kamaufinal_ad0214d1.png",
+    finalImageUrl: kamauImg,
     vitals: {
       age: "26",
       heightCm: 185,
@@ -163,11 +167,11 @@ export const STARTER_CAST: CharacterSheet[] = [
     revisionCount: 3,
     updatedAt: NOW,
     logline:
-      "A fierce Ahosi-trained warrior and master of ancient Ge'ez ciphers—born a prophetic royal whose wings were clipped in infancy so she could survive in shadow.",
+      "Trained in silence by the elite Ahosi warriors, Fina moves like a blade and reads ancient ciphers like street signs. She never misses an exit, a lie, or a shot—and she’s finished letting anyone else write her people’s future.",
     rawDraftNotes:
       "Fina: Early 20s, red ant exoskeleton with a slim, athletic build and sharp posture. Raised by the Ahosi (Dahomey-inspired Amazonian warrior women) after Kamau's mother rescued her as a baby and clipped her royal wings to disguise her lineage. Decodes Ge'ez & Yoruba scripts. Wears blue mining denim overalls and sturdy boots, and carries a worn leather satchel. Fierce, disciplined, distrusts empty diplomacy.",
     draftImageUrl: null,
-    finalImageUrl: "/assets/aistudio/finafinal_a36bc036.png",
+    finalImageUrl: "/assets/aistudio/sarafina_c033d73c.jpeg",
     vitals: {
       age: "23",
       heightCm: 180,
@@ -268,11 +272,11 @@ export const STARTER_CAST: CharacterSheet[] = [
     revisionCount: 2,
     updatedAt: NOW,
     logline:
-      "The broad-shouldered last descendant of Shaka Zulu's lineage—hiding ancestral grief behind razor-sharp comedy, roaring loyalty, and bone-rattling strength.",
+      "The towering last son of a legendary warrior line, carrying an iron shield, a spear, and a joke for every ambush. Unmatched in close combat and fierce to the bone, he throws himself into the fire so his crew always makes it home.",
     rawDraftNotes:
       "Zulu: Late 20s/30s. Broad, muscular deep-red exoskeleton, heavy shoulders, scarred mining exo-armor mixed with a tattered 2010 World Cup jersey relic, ceremonial short spear & massive industrial wrench. Uses sharp humor to mask the pain of his hunted bloodline. The heart of the crew—keeps morale alive when everything looks impossible.",
     draftImageUrl: null,
-    finalImageUrl: null,
+    finalImageUrl: "/assets/aistudio/Zulubantu_83b205c2.png",
     vitals: {
       age: "31",
       heightCm: 194,
@@ -367,7 +371,7 @@ export const STARTER_CAST: CharacterSheet[] = [
     revisionCount: 2,
     updatedAt: NOW,
     logline:
-      "A twelve-year-old orphan hacker, dancer, and muralist from the shipping-container township who builds buzzing Bee Clan scrap drones to outsmart Surface surveillance.",
+      "A twelve-year-old street hacker and muralist who turns scrap metal into ghost-silent spy drones. What took the empire a billion dollars to lock down, Bytez cracks before the paint dries.",
     rawDraftNotes:
       "Bytez: Age 12, small agile soft-shell exoskeleton with four deft arms. Patched denim overalls covered in yellow-and-black bee-fuzz patches, oversized Kwanzite VR goggles, graffiti spray cans. Obsessed with the legendary Bee Clan. Once endangered Kamau during an earlier heist and desperately wants to prove he belongs on the crew.",
     draftImageUrl: null,
@@ -466,7 +470,7 @@ export const STARTER_CAST: CharacterSheet[] = [
     revisionCount: 3,
     updatedAt: NOW,
     logline:
-      "Raised in the gilded luxury of the Surface Heights and groomed as the Prosperity Council's prime Tribute—yet carrying rare hybrid Kwanzite resonance that links both worlds.",
+      "Raised inside the empire’s gilded towers, fluent in every room’s unspoken power plays. When she discovers the blood price behind her family’s throne, she trades safety for rebellion—and becomes the crew’s deadliest insider.",
     rawDraftNotes:
       "Princess Zaida: Early 20s, marbled obsidian-and-bronze exoskeleton. High-fashion Surface silks layered over subtle underground denim leg-wraps and industrial Kwanzite jewelry. Caught between Commander Piet Kruger's protective devotion and Kamau's awakening rebellion. Possesses 'The Conduction'—her lineage bridges Surface diplomacy and deep ancestral power.",
     draftImageUrl: null,
@@ -559,11 +563,11 @@ export const STARTER_CAST: CharacterSheet[] = [
     revisionCount: 2,
     updatedAt: NOW,
     logline:
-      "An ageless descendant of the Dogon star sages clad in a weathered deep-sea diving suit fitted with Kwanzite star-filters—slipping between ancestral and physical realms whenever destiny bends.",
+      "An ageless navigator between worlds who reads the future in star-maps and living water. He never fights a battle himself—he simply arrives at the exact second destiny turns, carrying truths empires tried to drown.",
     rawDraftNotes:
       "Nommo: Ageless cosmic guide. Wears a rusted copper-and-brass antique deep-sea diving suit modified with glowing Kwanzite breath filters; shimmering cyan Sirius star-glyphs and suspended water droplets orbit him. Inspired by Dogon cosmology (Sirius star system). Appears unannounced with cryptic clarity; bridges physical crew and the Iconic Spirits.",
     draftImageUrl: null,
-    finalImageUrl: "/assets/aistudio/nommo_7e49a588.jpeg",
+    finalImageUrl: nommoImg,
     vitals: {
       age: "Ageless",
       heightCm: 184,
@@ -652,11 +656,11 @@ export const STARTER_CAST: CharacterSheet[] = [
     revisionCount: 2,
     updatedAt: NOW,
     logline:
-      "A fourteen-year-old tomboy Pit Caller from the deepest Kwanzite shafts whose angelic voice bends mineral resonance—shattering surveillance glass and scrambling Sting-Bug drones.",
+      "A fearless teenage singer from the deepest mines whose voice turns solid stone into a weapon. One sustained note from Sana shatters surveillance glass, scrambles enemy drones, and wakes memory sleeping underground.",
     rawDraftNotes:
       "Sana: Age 14–16. Tomboy style—grease-stained oversized work overalls, loose cargo pants, backward cap. Delicate lyre-shaped antennae that emit swirling golden-emerald Kwanzite mist when she sings. Former 'Pit Caller' who sang cadence songs to keep miners coordinated in pitch-black shafts. Voice creates acoustic sabotage and recalls buried auditory memories.",
     draftImageUrl: null,
-    finalImageUrl: "/assets/aistudio/Sana_e2888c8a.jpeg",
+    finalImageUrl: sanaImg,
     vitals: {
       age: "15",
       heightCm: 156,
@@ -745,11 +749,11 @@ export const STARTER_CAST: CharacterSheet[] = [
     revisionCount: 3,
     updatedAt: NOW,
     logline:
-      "Born Bantu and educated abroad, Makorokoro guides the Prosperity Council as its voice of faith. His sermons promise peace; his silence holds secrets. Whether savior or sentinel depends on who's listening.",
+      "Born underground and crowned atop the Council, Makorokoro wields scripture, statecraft, and forbidden Kwanzite relics with chilling grace. His sermons promise peace; his silence holds the vault keys. Savior or sentinel depends on who is listening.",
     rawDraftNotes:
       "PUBLIC SENSITIVITY LOCK: Keep Makorokoro dignified, layered, and enigmatic on public pages ('Whether savior or sentinel depends on who's listening'). Ivory-toned exoskeleton beneath opulent deep-crimson, royal-purple, and gold vestments blending cathedral tailoring with Bantu sacred geometry. Carries a gleaming golden Kwanzite staff. Privately guards forbidden scripture about Kwalanjani and believes controlled order prevents catastrophic upheaval.",
     draftImageUrl: null,
-    finalImageUrl: "/assets/aistudio/Bishop_Makorokoro_59d7f1fa.jpeg",
+    finalImageUrl: bishopImg,
     vitals: {
       age: "54",
       heightCm: 186,
@@ -838,7 +842,7 @@ export const STARTER_CAST: CharacterSheet[] = [
     revisionCount: 3,
     updatedAt: NOW,
     logline:
-      "A towering bronze-armored commander sworn to enforce Surface order—quietly fractured by memories of the Bantu maiden who raised him and his fierce devotion to Princess Zaida.",
+      "A ruthless field commander leading the Surface Enforcers with cold precision and a glowing Kwanzite rifle. Unbeatable when following orders—until an old memory forces him to choose between the empire he enforces and the people who raised him.",
     rawDraftNotes:
       "PUBLIC SENSITIVITY LOCK: Refer to his faction publicly as 'The Surface Enforcers / Iron Enforcers / Locust Order' (never use ethnic slurs or direct political labels). Towering bronze-plated locust-armored commander, glowing crimson tactical visor, modernized pith-style command helm. Complex, formidable antagonist—not a cartoon villain. Torn between iron duty and an awakening conscience.",
     draftImageUrl: null,
@@ -931,7 +935,7 @@ export const STARTER_CAST: CharacterSheet[] = [
     revisionCount: 2,
     updatedAt: NOW,
     logline:
-      "The velvet-voiced DJ and political satirist running illegal pirate frequency 88.4 from a hidden container booth—teaching banned history through Afrobeat and razor-sharp comedy.",
+      "The velvet-voiced outlaw running pirate station 88.4 from a hidden shipping container. Armed with banned Afrobeat records and lethal satire, he turns every broadcast into a riot of truth.",
     rawDraftNotes:
       "Tunji: Late 30s, charismatic underground broadcaster on Radio Kwalanjani. Wears vintage round spectacles, patterned Ankara bomber jacket over work shirt, brass studio headphones around his neck. Our Greek chorus & satirical narrator—delivers biting commentary on the 17 Goals, global hypocrisy (like embargo allegories and Obi Yan's Iron Haven), and keeps the Burrows' spirit electric.",
     draftImageUrl: null,
@@ -1024,7 +1028,7 @@ export const STARTER_CAST: CharacterSheet[] = [
     revisionCount: 2,
     updatedAt: NOW,
     logline:
-      "A scarred ex-miner and former revolutionary broken by interrogation—wandering the township muttering riddles that everyone laughs off until they come true.",
+      "A scarred former revolutionary whom the empire tried to break—and failed to silence. The streets dismiss his mutterings as madness, right up until every prophecy hits dead center.",
     rawDraftNotes:
       "Abodam: Older Bantu Ant (late 40s/50s). Weathered dusty overcoat pinned with chalk-drawn Kwanzite maps, mismatched mining boots, wild intense eyes that briefly flash emerald when a prophecy hits. Former freedom fighter interrogated by C.I.A. years ago. Dismissed as the township 'madman,' yet every fragment he speaks holds actual clues to Kwalanjani and the Queen.",
     draftImageUrl: null,

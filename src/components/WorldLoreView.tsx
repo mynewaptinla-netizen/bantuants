@@ -208,13 +208,19 @@ export const WorldLoreView: React.FC<WorldLoreViewProps> = ({
                       const portraitUrl = (c.finalImageUrl || c.draftImageUrl)!;
                       const displayName =
                         c.id === "char-08" ? "Bishop Makorokoro" : c.name;
+                      const isWideFeature =
+                        withPortraits.length === 7 && c.id === "char-09";
                       const isSplit =
-                        withPortraits.length <= 2 || withPortraits.length === 4;
+                        withPortraits.length <= 2 ||
+                        withPortraits.length === 4 ||
+                        isWideFeature;
                       return (
                         <article
                           key={c.id}
                           className={`grid grid-cols-1 overflow-hidden rounded-2xl border border-white/10 bg-black ${
-                            isSplit
+                            isWideFeature
+                              ? "md:col-span-2 lg:col-span-3 sm:grid-cols-[minmax(300px,42%)_1fr]"
+                              : isSplit
                               ? "sm:grid-cols-[minmax(280px,48%)_1fr]"
                               : ""
                           }`}
@@ -266,7 +272,13 @@ export const WorldLoreView: React.FC<WorldLoreViewProps> = ({
                 )}
 
                 {withoutPortraits.length > 0 && (
-                  <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+                  <div
+                    className={`grid grid-cols-1 gap-6 md:grid-cols-2 ${
+                      withoutPortraits.length === 2
+                        ? "lg:grid-cols-2"
+                        : "lg:grid-cols-3"
+                    }`}
+                  >
                     {withoutPortraits.map((c) => {
                       const displayName =
                         c.id === "char-08" ? "Bishop Makorokoro" : c.name;
