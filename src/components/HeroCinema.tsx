@@ -1,29 +1,164 @@
+import { useEffect, useRef, useState } from "react";
 import { ArrowDown } from "lucide-react";
+
+type Layers = {
+  surface?: string; // top: Prosperity Council sky and towers
+  mines?: string; // middle: the Burrows
+  kwalanjani?: string; // bottom: the lost city, revealed by the torch
+  kamau?: string; // foreground: Kamau seen from behind, holding the torch
+};
 
 type Props = {
   subtitle?: string;
   heroImageUrl?: string | null;
+  layers?: Layers;
   specs: { label: string; value: string }[];
   onGetNotified: () => void;
   onExploreClub: () => void;
   ownerSlot?: React.ReactNode;
 };
 
+// How far each layer travels (px) at the edge of the pointer range.
+// Deeper layers move more, which is what sells the parallax.
+const DEPTH = { surface: 6, mines: 14, kwalanjani: 22, kamau: 36 } as const;
+
+// Radius of the torch's circle of light, in px.
+const TORCH_RADIUS = 190;
+
+const layerBox = "pointer-events-none absolute -inset-10 h-[calc(100%+5rem)] w-[calc(100%+5rem)]";
+
 export const HeroCinema: React.FC<Props> = (p) => {
+  const sectionRef = useRef<HTMLElement>(null);
+  const [reduceMotion, setReduceMotion] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => setReduceMotion(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
+
+  const setVars = (vars: Record<string, string>) => {
+    const el = sectionRef.current;
+    if (!el) return;
+    for (const key of Object.keys(vars)) el.style.setProperty(key, vars[key]);
+  };
+
+  // Mouse hover or finger drag moves the torch and the parallax together.
+  const handleMove = (e: React.PointerEvent<HTMLElement>) => {
+    if (reduceMotion) return;
+    const el = sectionRef.current;
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width;
+    const y = (e.clientY - r.top) / r.height;
+    setVars({
+      "--px": String((x - 0.5) * 2),
+      "--py": String((y - 0.5) * 2),
+      "--tx": `${(x * 100).toFixed(2)}%`,
+      "--ty": `${(y * 100).toFixed(2)}%`,
+      "--tr": `${TORCH_RADIUS}px`,
+      "--to": "1",
+    });
+  };
+
+  // Torch goes out when the pointer leaves the hero.
+  const handleLeave = () => setVars({ "--tr": "0px", "--to": "0" });
+
+  const L = p.layers || {};
+  const surfaceSrc = L.surface ?? p.heroImageUrl ?? null;
+
+  const travel = (key: keyof typeof DEPTH) =>
+    reduceMotion
+      ? undefined
+      : {
+          transform: `translate3d(calc(var(--px, 0) * ${DEPTH[key]}px), calc(var(--py, 0) * ${DEPTH[key]}px), 0)`,
+        };
+
+  // Kwalanjani is only visible inside the torch's circle of light.
+  const kwalMask = reduceMotion
+    ? undefined
+    : {
+        maskImage: `radial-gradient(circle var(--tr, 0px) at var(--tx, 50%) var(--ty, 50%), #000 0%, #000 55%, transparent 100%)`,
+        WebkitMaskImage: `radial-gradient(circle var(--tr, 0px) at var(--tx, 50%) var(--ty, 50%), #000 0%, #000 55%, transparent 100%)`,
+      };
+
   return (
-    <section className="relative isolate flex min-h-[calc(100svh-5rem)] flex-col justify-between overflow-hidden bg-black text-white">
-      {/* Backdrop: key art (slow push-in) or cinematic atmospheric fallback */}
-      <div className="absolute inset-0 -z-10">
-        {p.heroImageUrl ? (
-          <img
-            src={p.heroImageUrl}
-            alt=""
-            className="bant-push h-full w-full object-cover object-center opacity-55"
-          />
-        ) : (
-          <div className="bant-push h-full w-full bg-[radial-gradient(ellipse_at_28%_22%,#7c2d12_0%,transparent_54%),radial-gradient(ellipse_at_78%_78%,#064e3b_0%,transparent_56%),linear-gradient(180deg,#09090b,#000)]" />
+    <section
+      ref={sectionRef}
+      onPointerMove={handleMove}
+      onPointerDown={handleMove}
+      onPointerLeave={handleLeave}
+      className="relative isolate flex min-h-[calc(100svh-5rem)] flex-col justify-between overflow-hidden bg-black text-white"
+      style={{ touchAction: "pan-y" }}
+    >
+      {/* Backdrop: three parallax layers, the torch reveal and Kamau in front */}
+      <div className="absolute inset-0 -z-10 overflow-hidden">
+        {/* Surface (top) */}
+        <div className={layerBox} style={travel("surface")}>
+          {surfaceSrc ? (
+            <img src={surfaceSrc} alt="" className="h-full w-full object-cover object-center opacity-60" />
+          ) : (
+            <div className="h-full w-full bg-[linear-gradient(180deg,#d6b76a_0%,#7c5a22_42%,#1c1408_100%)] opacity-60" />
+          )}
+        </div>
+
+        {/* Mines (middle) */}
+        <div className={layerBox} style={travel("mines")}>
+          {L.mines ? (
+            <img src={L.mines} alt="" className="h-full w-full object-cover object-center" />
+          ) : (
+            <div className="h-full w-full bg-[radial-gradient(ellipse_at_30%_60%,rgba(16,185,129,0.22),transparent_55%),linear-gradient(180deg,#2a1a0c,#0b0704)]" />
+          )}
+        </div>
+
+        {/* Torchlight warms the mines where it falls */}
+        <div
+          className="pointer-events-none absolute inset-0 mix-blend-screen"
+          style={{
+            opacity: "var(--to, 0)",
+            background:
+              "radial-gradient(circle var(--tr, 0px) at var(--tx, 50%) var(--ty, 50%), rgba(253,230,138,0.22), transparent 100%)",
+          }}
+        />
+
+        {/* Kwalanjani (bottom): hidden until the torch reveals it */}
+        <div className={layerBox} style={{ ...travel("kwalanjani"), ...kwalMask }}>
+          {L.kwalanjani ? (
+            <img src={L.kwalanjani} alt="" className="h-full w-full object-cover object-center" />
+          ) : (
+            <div className="h-full w-full bg-[radial-gradient(circle_at_50%_40%,#10b981_0%,transparent_55%),linear-gradient(180deg,#022c22,#000)]" />
+          )}
+        </div>
+        {reduceMotion && (
+          <div className="pointer-events-none absolute inset-0 bg-emerald-900/30" />
         )}
-        <div className="absolute inset-0 bg-gradient-to-b from-black/75 via-black/40 to-black" />
+
+        {/* Kamau (foreground) */}
+        <div className={layerBox} style={travel("kamau")}>
+          {L.kamau ? (
+            <img src={L.kamau} alt="" className="h-full w-full object-cover object-bottom" />
+          ) : (
+            <div className="absolute bottom-0 left-[6%] h-[70%] w-[16%] rounded-t-[50%] bg-gradient-to-t from-black via-black/90 to-black/10" />
+          )}
+        </div>
+
+        {/* Torch flame (follows the reveal) */}
+        {!reduceMotion && (
+          <div
+            className="pointer-events-none absolute h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-amber-100"
+            style={{
+              left: "var(--tx, 50%)",
+              top: "var(--ty, 50%)",
+              opacity: "var(--to, 0)",
+              boxShadow: "0 0 36px 16px rgba(253,230,138,0.45), 0 0 90px 40px rgba(16,185,129,0.25)",
+            }}
+          />
+        )}
+
+        {/* Legibility scrim: keeps the text readable without hiding the layers */}
+        <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/30 to-black/90" />
         <div className="bant-grain absolute inset-0 opacity-[0.1] mix-blend-overlay" />
       </div>
 
@@ -33,7 +168,7 @@ export const HeroCinema: React.FC<Props> = (p) => {
         <span>{p.subtitle || "Season 1 · In Production"}</span>
       </div>
 
-      {/* Center stage — single clear value proposition & dominant CTA */}
+      {/* Center stage: single clear value proposition and dominant CTA */}
       <div className="mx-auto flex w-full max-w-4xl flex-1 flex-col items-center justify-center px-6 py-16 text-center sm:py-20">
         <h1
           className="bant-rise font-sans text-[clamp(2.6rem,7vw,5.75rem)] leading-[0.98] font-semibold tracking-[-0.03em] text-white"
