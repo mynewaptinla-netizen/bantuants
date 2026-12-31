@@ -4,6 +4,7 @@ import { CharacterSheet } from "../types/character";
 import { ShopProduct } from "../types/club";
 import { SHOP_PRODUCTS } from "../data/clubCatalog";
 import { RouteMap } from "./RouteMap";
+import squadPosterImg from "../assets/images/squad_epic_group_shot_1798698213318.jpg";
 
 type Loc = { id: string; name: string; district: string; caption: string };
 
@@ -256,6 +257,141 @@ export const HomePreview: React.FC<Props> = ({
         </div>
       </section>
 
+      {/* SECTION 2B — WHY WE'RE BUILDING THIS (2088 VS. REAL LIFE) */}
+      <section
+        id="the-why"
+        className="border-b border-white/10 bg-[#050706] px-6 py-24 text-white"
+      >
+        <div className="mx-auto max-w-[1360px]">
+          {/* Opening Hook */}
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end">
+            <div className="lg:col-span-7">
+              <p className="font-mono text-[11px] tracking-[0.2em] text-emerald-300/80 uppercase">
+                Why We’re Building This
+              </p>
+              <h2
+                className="mt-3 max-w-2xl font-display text-[clamp(2.1rem,4.4vw,3.6rem)] leading-[1.06] font-normal tracking-[-0.02em] text-white"
+                style={{ textWrap: "balance" }}
+              >
+                Stories told about us. Time to tell our own.
+              </h2>
+            </div>
+            <div className="lg:col-span-5">
+              <p className="max-w-lg text-sm leading-relaxed text-white/70 sm:text-[15px] sm:leading-7">
+                We chose animation because myth travels further than a textbook.
+                Building an owned universe with the craft, scale, and heart of a
+                feature film lets the next generation step inside African
+                history as heroes—not footnotes in someone else’s archive.
+              </p>
+            </div>
+          </div>
+
+          {/* Column Labels */}
+          <div className="mt-14 hidden grid-cols-[1fr_48px_1fr] items-center gap-6 border-b border-white/12 pb-3 sm:grid">
+            <p className="font-mono text-[10px] tracking-[0.2em] text-emerald-300/80 uppercase">
+              2088 · The World
+            </p>
+            <span aria-hidden="true" />
+            <p className="font-mono text-[10px] tracking-[0.2em] text-amber-200/80 uppercase">
+              Today · Real Life
+            </p>
+          </div>
+
+          {/* Three Side-by-Side Mirror Contrasts */}
+          <div className="divide-y divide-white/10 border-b border-white/10">
+            {[
+              {
+                num: "01",
+                storyTitle: "Kwanzite is mined as fuel",
+                storyBody:
+                  "Above ground, the Council burns ancestral memory to keep the towers glowing while calling it progress.",
+                realTitle: "Heritage scattered far from home",
+                realBody:
+                  "From Benin Bronzes to sacred Ge’ez manuscripts, African brilliance has long been extracted and displayed behind distant glass.",
+              },
+              {
+                num: "02",
+                storyTitle: "The Surface forgets the Burrows",
+                storyBody:
+                  "Stacked shipping containers hide engineers, singers, and strategists who refuse to let their lineage fade.",
+                realTitle: "Resilience beneath the headline",
+                realBody:
+                  "Every township, studio, and diaspora block keeps language, rhythm, and invention alive long before the world catches up.",
+              },
+              {
+                num: "03",
+                storyTitle: "Kwalanjani waits beneath the stone",
+                storyBody:
+                  "Kamau’s crew descends past rumor with a green torch to uncover the vault no empire could erase.",
+                realTitle: "The journey back to the source",
+                realBody:
+                  "Our Travel Club walks the real cities—Dakar, Accra, Addis Ababa, Johannesburg—where that memory is still breathing.",
+              },
+            ].map((row) => (
+              <div
+                key={row.num}
+                className="grid grid-cols-1 gap-5 py-8 sm:grid-cols-[1fr_48px_1fr] sm:items-center sm:gap-6 sm:py-10"
+              >
+                <div>
+                  <p className="font-mono text-[10px] tracking-[0.18em] text-emerald-300/75 uppercase sm:hidden">
+                    2088 · The World
+                  </p>
+                  <div className="mt-1.5 flex items-baseline gap-3 sm:mt-0">
+                    <span className="font-mono text-xs text-white/35 tabular-nums">
+                      {row.num}
+                    </span>
+                    <h3 className="font-sans text-lg font-semibold tracking-tight text-white sm:text-xl">
+                      {row.storyTitle}
+                    </h3>
+                  </div>
+                  <p className="mt-2 pl-7 text-sm leading-relaxed text-white/62">
+                    {row.storyBody}
+                  </p>
+                </div>
+
+                <div
+                  aria-hidden="true"
+                  className="hidden items-center justify-center text-white/25 sm:flex"
+                >
+                  <span className="h-px w-full bg-gradient-to-r from-emerald-300/40 via-white/25 to-amber-200/40" />
+                </div>
+
+                <div>
+                  <p className="font-mono text-[10px] tracking-[0.18em] text-amber-200/75 uppercase sm:hidden">
+                    Today · Real Life
+                  </p>
+                  <h3 className="mt-1.5 font-display text-xl font-normal italic text-amber-100/95 sm:mt-0 sm:text-[22px]">
+                    {row.realTitle}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-white/70">
+                    {row.realBody}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Closing Bridge Line */}
+          <div className="mt-10 flex flex-col items-start justify-between gap-5 sm:flex-row sm:items-center">
+            <p className="max-w-2xl text-sm leading-relaxed text-white/75">
+              Animation sparks curiosity. The archive restores the facts. The
+              apparel carries the symbol. The journeys bring us back to the
+              source.
+            </p>
+            {onOpenWorld && (
+              <button
+                type="button"
+                onClick={onOpenWorld}
+                className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap text-xs font-medium text-emerald-300 underline-offset-4 transition hover:text-white hover:underline"
+              >
+                Explore the full lineage
+                <ArrowRight className="h-3.5 w-3.5" />
+              </button>
+            )}
+          </div>
+        </div>
+      </section>
+
       {/* SECTION 3 — THE WORLD & THE CREW (CONDENSED) */}
       <section
         id="home-preview-world"
@@ -300,6 +436,24 @@ export const HomePreview: React.FC<Props> = ({
               </article>
             ))}
           </div>
+
+          {/* Epic Squad Key Art Poster */}
+          <figure className="mt-10 overflow-hidden rounded-2xl border border-white/10 bg-zinc-950">
+            <div className="aspect-[16/9] w-full overflow-hidden">
+              <img
+                src={squadPosterImg}
+                alt="Epic group portrait of Bytez, Sana, Fina, Kamau, Bishop Makorokoro, Zulu, and Nommo standing inside Kwalanjani"
+                referrerPolicy="no-referrer"
+                className="h-full w-full object-cover object-center"
+              />
+            </div>
+            <figcaption className="flex flex-wrap items-center justify-between gap-2 border-t border-white/10 px-6 py-3.5 text-xs text-white/55">
+              <span>The Squad in Kwalanjani</span>
+              <span className="font-mono text-[10px] tracking-[0.12em] text-emerald-300/80 uppercase">
+                Bytez · Sana · Fina · Kamau · Bishop Makorokoro · Zulu · Nommo
+              </span>
+            </figcaption>
+          </figure>
 
           {/* 6 Condensed Crew Cards — Featured Big Portraits + Balanced Remaining Crew */}
           {(() => {

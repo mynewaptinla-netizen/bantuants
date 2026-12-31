@@ -23,6 +23,7 @@ import {
   ShopProduct,
 } from "../types/club";
 import { SHOP_PRODUCTS } from "../data/clubCatalog";
+import { ProductDetailPage } from "./ProductDetailPage";
 
 interface SquareStatusResponse {
   configured: boolean;
@@ -391,6 +392,7 @@ export const ShopView: React.FC<ShopViewProps> = ({
     setSelectedSize(
       product.sizes.includes("M") ? "M" : product.sizes[0] || "One Size"
     );
+    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   const handleCheckoutSubmit = async (e: React.FormEvent) => {
@@ -483,7 +485,35 @@ export const ShopView: React.FC<ShopViewProps> = ({
   const featuredProduct = SHOP_PRODUCTS[0];
 
   return (
-    <div className="bg-[#F8F8F7] text-[#18181B]">
+    <div className={selectedProduct ? "bg-white text-zinc-950" : "bg-[#F8F8F7] text-[#18181B]"}>
+      {selectedProduct ? (
+        <ProductDetailPage
+          key={selectedProduct.id}
+          product={selectedProduct}
+          allProducts={SHOP_PRODUCTS}
+          membership={membership}
+          brokenImages={brokenImages}
+          onImageError={(id) =>
+            setBrokenImages((prev) => ({ ...prev, [id]: true }))
+          }
+          onBack={() => {
+            setSelectedProduct(null);
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          }}
+          onSelectProduct={(prod) => {
+            setSelectedProduct(prod);
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          }}
+          onAddToCart={(productId, sizeLabel, qty) => {
+            onAddToCart(productId, sizeLabel, qty);
+            setCheckoutStep("bag");
+            onSetBagOpen(true);
+            onNotify(`Added ${selectedProduct.name} (${sizeLabel}) to bag.`);
+          }}
+          onNotify={onNotify}
+        />
+      ) : (
+        <>
       {/* ============================================================
           SECTION 01 — EDITORIAL STOREFRONT HERO (SPLIT 2-COL)
       ============================================================ */}
@@ -894,147 +924,7 @@ export const ShopView: React.FC<ShopViewProps> = ({
         </div>
       </section>
 
-      {/* ============================================================
-          PRODUCT DETAIL MODAL (CONTIGUOUS PURCHASE MODULE)
-      ============================================================ */}
-      {selectedProduct && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-zinc-950/60 p-4 backdrop-blur-sm sm:p-6"
-          onClick={() => setSelectedProduct(null)}
-          role="dialog"
-          aria-modal="true"
-          aria-label={selectedProduct.name}
-        >
-          <div
-            className="grid max-h-[90vh] w-full max-w-4xl grid-cols-1 overflow-y-auto rounded-2xl border border-zinc-200 bg-white text-zinc-900 shadow-2xl md:grid-cols-12"
-            onClick={(e) => e.stopPropagation()}
-          >
-            {/* Left Gallery */}
-            <div className="aspect-[4/3] w-full border-b border-zinc-200 bg-[#F2F0EA] md:col-span-6 md:aspect-auto md:border-r md:border-b-0">
-              {selectedProduct.imageUrl && !brokenImages[selectedProduct.id] ? (
-                <img
-                  src={selectedProduct.imageUrl}
-                  alt={selectedProduct.name}
-                  referrerPolicy="no-referrer"
-                  className="h-full w-full object-cover"
-                />
-              ) : (
-                <ProductFallbackPlate product={selectedProduct} />
-              )}
-            </div>
-
-            {/* Right Contiguous Purchase Module */}
-            <div className="flex flex-col justify-between p-6 sm:p-8 md:col-span-6">
-              <div>
-                <div className="flex items-start justify-between gap-4">
-                  <div>
-                    <p className="font-mono text-[11px] tracking-[0.14em] text-emerald-700 uppercase">
-                      {selectedProduct.editionNote}
-                    </p>
-                    <h3 className="mt-1.5 font-display text-2xl font-medium text-zinc-900 sm:text-3xl">
-                      {selectedProduct.name}
-                    </h3>
-                    <p className="mt-1 text-xs text-zinc-500">
-                      {selectedProduct.subtitle}
-                    </p>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => setSelectedProduct(null)}
-                    aria-label="Close product details"
-                    className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-zinc-200 bg-zinc-50 text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900"
-                  >
-                    <X className="h-4 w-4" />
-                  </button>
-                </div>
-
-                {/* Price */}
-                <div className="mt-5 flex items-baseline gap-3 border-y border-zinc-200 py-3.5">
-                  <span className="font-mono text-2xl font-semibold text-zinc-900 tabular-nums">
-                    $
-                    {discountPct > 0
-                      ? Math.round(
-                          selectedProduct.price * (1 - discountPct / 100)
-                        )
-                      : selectedProduct.price}
-                  </span>
-                  {discountPct > 0 && (
-                    <span className="font-mono text-xs text-zinc-400 line-through tabular-nums">
-                      ${selectedProduct.price}
-                    </span>
-                  )}
-                  <span className="text-xs text-zinc-500">
-                    {discountPct > 0
-                      ? `${membership?.tierName} ${discountPct}% savings applied`
-                      : "In Stock · Ships in 3–5 business days"}
-                  </span>
-                </div>
-
-                {/* Size / Variant Selector */}
-                <div className="mt-5">
-                  <p className="text-xs font-medium text-zinc-700">
-                    Select Size / Edition
-                  </p>
-                  <div className="mt-2 flex flex-wrap gap-2">
-                    {selectedProduct.sizes.map((sz) => (
-                      <button
-                        key={sz}
-                        type="button"
-                        onClick={() => setSelectedSize(sz)}
-                        className={`min-w-[44px] whitespace-nowrap rounded-md border px-3 py-2 font-mono text-xs transition-colors ${
-                          selectedSize === sz
-                            ? "border-zinc-900 bg-zinc-900 font-semibold text-white"
-                            : "border-zinc-300 bg-white text-zinc-700 hover:border-zinc-500 hover:text-zinc-900"
-                        }`}
-                      >
-                        {sz}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Primary Buy CTA */}
-                <button
-                  type="button"
-                  onClick={() => {
-                    onAddToCart(selectedProduct.id, selectedSize, 1);
-                    setSelectedProduct(null);
-                    setCheckoutStep("bag");
-                    onSetBagOpen(true);
-                    onNotify(
-                      `Added ${selectedProduct.name} (${selectedSize}) to bag.`
-                    );
-                  }}
-                  className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-zinc-900 px-5 py-3 text-xs font-semibold tracking-wide text-white uppercase transition-colors hover:bg-zinc-800"
-                >
-                  <ShoppingBag className="h-4 w-4" />
-                  Add to Bag — {selectedSize}
-                </button>
-
-                {/* Description & Story Anchor */}
-                <p className="mt-5 text-sm leading-relaxed text-zinc-600">
-                  {selectedProduct.description}
-                </p>
-
-                <div className="mt-4 rounded-lg border border-zinc-200 bg-[#F8F8F7] p-3.5 text-xs leading-relaxed text-zinc-700">
-                  <span className="font-mono text-[10px] tracking-[0.14em] text-emerald-700 uppercase">
-                    Storyworld Link
-                  </span>
-                  <p className="mt-1">{selectedProduct.storyConnection}</p>
-                </div>
-
-                <ul className="mt-4 space-y-1.5 text-xs text-zinc-600">
-                  {selectedProduct.details.map((d, i) => (
-                    <li key={i} className="flex items-start gap-2">
-                      <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-700" />
-                      <span>{d}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-          </div>
-        </div>
+        </>
       )}
 
       {/* ============================================================

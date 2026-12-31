@@ -388,8 +388,8 @@ export const HistoricTimeline: React.FC = () => {
       </div>
 
       {/* Subtle caption when a milestone tick is tapped */}
-      <div className="mx-auto flex min-h-[28px] max-w-3xl items-center justify-center px-6 text-center">
-        {activeEvent ? (
+      {activeEvent && (
+        <div className="mx-auto flex max-w-3xl items-center justify-center px-6 pt-2 text-center">
           <p className="font-mono text-[11px] leading-relaxed text-emerald-200/80">
             <span>{fmtYear(activeEvent.year)}</span>
             <span aria-hidden="true" className="mx-2 text-white/25">·</span>
@@ -397,12 +397,8 @@ export const HistoricTimeline: React.FC = () => {
             <span aria-hidden="true" className="mx-2 text-white/25">—</span>
             <span className="text-white/55">{activeEvent.detail}</span>
           </p>
-        ) : (
-          <p className="font-mono text-[10px] tracking-[0.16em] text-white/35 uppercase">
-            Swipe or drag back and forth across the eras
-          </p>
-        )}
-      </div>
+        </div>
+      )}
 
       {/* Swipeable Portrait Filmstrip with Quiet Historic Era Context Between Cards */}
       <div className="relative mt-6">
